@@ -1,0 +1,203 @@
+<Rive version="1" kind="fragment">
+    <!--
+        Small ambient creatures and sprites for the biomes. Each loops in place; Flutter moves them (flight
+        paths, falling, walking across the sand), sets their size and decides how many are on screen.
+        Drawn by hand in soft rounded shapes; the snowy branch is a cutout of the supplied mountain art.
+    -->
+
+    <!-- ============================== BUTTERFLY (flap 24 + drift 240) ============================== -->
+    <Artboard defaultStateMachineId="0:5002" styleId="0:5001" width="140" height="120" name="Butterfly" id="0:5000">
+        <LayoutComponentStyle name="Artboard Style" id="0:5001"/>
+        <Node x="70" y="60" name="Bug" id="0:5010">
+            <Shape x="-6" y="-26" rotation="-0.4" name="AntennaL"><Rectangle width="3" height="22" cornerRadiusTL="1.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3424" name="C"/></Fill></Shape>
+            <Shape x="6" y="-26" rotation="0.4" name="AntennaR"><Rectangle width="3" height="22" cornerRadiusTL="1.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3424" name="C"/></Fill></Shape>
+            <Shape name="Body"><Rectangle width="10" height="40" cornerRadiusTL="5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3424" name="C"/></Fill></Shape>
+            <Node name="WingsL" id="0:5011">
+                <Shape x="-20" y="-12" name="SpotL"><Ellipse width="12" height="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="CCFFF1C4" name="C"/></Fill></Shape>
+                <Shape x="-22" y="-12" name="UpperL"><Ellipse width="40" height="34" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape>
+                <Shape x="-16" y="12" name="LowerL"><Ellipse width="28" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFF08A8A" name="C"/></Fill></Shape>
+            </Node>
+            <Node name="WingsR" id="0:5012">
+                <Shape x="20" y="-12" name="SpotR"><Ellipse width="12" height="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="CCFFF1C4" name="C"/></Fill></Shape>
+                <Shape x="22" y="-12" name="UpperR"><Ellipse width="40" height="34" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape>
+                <Shape x="16" y="12" name="LowerR"><Ellipse width="28" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFF08A8A" name="C"/></Fill></Shape>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="24" name="Butterfly_Flap" id="0:5020">
+            <KeyedObject objectId="0:5011"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="12" value="0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5012"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="12" value="0.22" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="240" name="Butterfly_Drift" id="0:5021">
+            <KeyedObject objectId="0:5010">
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="52" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="64" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="54" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="60"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="-0.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="160" value="0.14" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="0.1"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Ambient" id="0:5002">
+            <StateMachineLayer name="Flap" id="0:5030"><EntryState x="0" y="0"><StateTransition stateToId="0:5031"/></EntryState><AnimationState x="200" y="0" animationId="0:5020" id="0:5031"/></StateMachineLayer>
+            <StateMachineLayer name="Drift" id="0:5032"><EntryState x="0" y="0"><StateTransition stateToId="0:5033"/></EntryState><AnimationState x="200" y="0" animationId="0:5021" id="0:5033"/></StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== FALLING LEAF (flutter 120) ============================== -->
+    <Artboard x="180" y="0" defaultStateMachineId="0:5102" styleId="0:5101" width="100" height="100" name="Leaf" id="0:5100">
+        <LayoutComponentStyle name="Artboard Style" id="0:5101"/>
+        <Node x="50" y="50" name="Flutter" id="0:5110">
+            <Node name="Flip" id="0:5111">
+                <Shape rotation="-0.5" name="Vein"><Rectangle width="3" height="44" cornerRadiusTL="1.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="99FFF1C4" name="C"/></Fill></Shape>
+                <Shape rotation="-0.5" name="Blade"><Ellipse width="30" height="56" name="Path"/><Fill name="Fill"><LinearGradient startX="0" startY="-28" endX="0" endY="28" name="G"><GradientStop colorValue="FF9BC96A" position="0"/><GradientStop colorValue="FFE0A63A" position="1"/></LinearGradient></Fill></Shape>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Leaf_Flutter" id="0:5120">
+            <KeyedObject objectId="0:5110">
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-0.6"/></KeyedProperty>
+                <KeyedProperty property="x"><KeyFrameDouble frame="0" value="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="40"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:5111"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Ambient" id="0:5102">
+            <StateMachineLayer name="Main" id="0:5130"><EntryState x="0" y="0"><StateTransition stateToId="0:5131"/></EntryState><AnimationState x="200" y="0" animationId="0:5120" id="0:5131"/></StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== SNOWFLAKE (spin 240) ============================== -->
+    <Artboard x="320" y="0" defaultStateMachineId="0:5202" styleId="0:5201" width="48" height="48" name="Snowflake" id="0:5200">
+        <LayoutComponentStyle name="Artboard Style" id="0:5201"/>
+        <Node x="24" y="24" name="Flake" id="0:5210">
+            <Shape name="Sparkle"><Star width="22" height="22" points="6" innerRadius="0.45" cornerRadius="2" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape name="Soft"><Ellipse width="34" height="34" name="Path"/><Fill name="Fill"><RadialGradient startX="0" startY="0" endX="17" endY="0" name="G"><GradientStop colorValue="CCFFFFFF" position="0"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill></Shape>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="240" name="Snowflake_Drift" id="0:5220">
+            <KeyedObject objectId="0:5210">
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="240" value="1.047"/></KeyedProperty>
+                <KeyedProperty property="x"><KeyFrameDouble frame="0" value="20" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="28" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="20"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Ambient" id="0:5202">
+            <StateMachineLayer name="Main" id="0:5230"><EntryState x="0" y="0"><StateTransition stateToId="0:5231"/></EntryState><AnimationState x="200" y="0" animationId="0:5220" id="0:5231"/></StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== SEAGULL (flap 48, distant silhouette) ============================== -->
+    <Artboard x="400" y="0" defaultStateMachineId="0:5302" styleId="0:5301" width="140" height="80" name="Seagull" id="0:5300">
+        <LayoutComponentStyle name="Artboard Style" id="0:5301"/>
+        <Node x="70" y="44" name="Gull" id="0:5310">
+            <Shape name="Body"><Ellipse width="14" height="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7A8794" name="C"/></Fill></Shape>
+            <Node name="WingL" id="0:5311">
+                <Shape name="W"><PointsPath isClosed="false" name="Path"><StraightVertex x="0" y="0"/><StraightVertex x="-22" y="-12" radius="14"/><StraightVertex x="-46" y="-4"/></PointsPath><Stroke thickness="6" cap="round" join="round" name="S"><SolidColor colorValue="FF7A8794" name="C"/></Stroke></Shape>
+            </Node>
+            <Node name="WingR" id="0:5312">
+                <Shape name="W"><PointsPath isClosed="false" name="Path"><StraightVertex x="0" y="0"/><StraightVertex x="22" y="-12" radius="14"/><StraightVertex x="46" y="-4"/></PointsPath><Stroke thickness="6" cap="round" join="round" name="S"><SolidColor colorValue="FF7A8794" name="C"/></Stroke></Shape>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="48" name="Seagull_Flap" id="0:5320">
+            <KeyedObject objectId="0:5311"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="-0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="48" value="0.3"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5312"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="48" value="-0.3"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5310"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="44" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="38" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="48" value="44"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Ambient" id="0:5302">
+            <StateMachineLayer name="Main" id="0:5330"><EntryState x="0" y="0"><StateTransition stateToId="0:5331"/></EntryState><AnimationState x="200" y="0" animationId="0:5320" id="0:5331"/></StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== CRAB (walk 120, in place) ============================== -->
+    <Artboard x="580" y="0" defaultStateMachineId="0:5402" styleId="0:5401" width="180" height="130" name="Crab" id="0:5400">
+        <LayoutComponentStyle name="Artboard Style" id="0:5401"/>
+        <Node x="90" y="84" name="CrabBody" id="0:5410">
+            <!-- eyes on stalks -->
+            <Node x="-14" y="-30" name="EyeL" id="0:5411"><Shape y="-14" name="Ball"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF43221A" name="C"/></Fill></Shape><Shape y="-6" name="Stalk"><Rectangle width="5" height="16" cornerRadiusTL="2.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape></Node>
+            <Node x="14" y="-30" name="EyeR" id="0:5412"><Shape y="-14" name="Ball"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF43221A" name="C"/></Fill></Shape><Shape y="-6" name="Stalk"><Rectangle width="5" height="16" cornerRadiusTL="2.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape></Node>
+            <Shape x="-12" y="-4" name="Smile"><Ellipse width="6" height="6" name="Path"/><Fill name="Fill"><SolidColor colorValue="66FFF1C4" name="C"/></Fill></Shape>
+            <Shape x="12" y="-4" name="Smile2"><Ellipse width="6" height="6" name="Path"/><Fill name="Fill"><SolidColor colorValue="66FFF1C4" name="C"/></Fill></Shape>
+            <Shape name="Shell"><Ellipse width="86" height="54" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8704A" name="C"/></Fill></Shape>
+            <!-- claws -->
+            <Node x="-44" y="-14" name="ClawL" id="0:5413">
+                <Shape x="-14" y="-16" name="Pincer"><Ellipse width="28" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8704A" name="C"/></Fill></Shape>
+                <Shape x="-6" y="-6" rotation="0.6" name="Arm"><Rectangle width="8" height="22" cornerRadiusTL="4" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+            </Node>
+            <Node x="44" y="-14" name="ClawR" id="0:5414">
+                <Shape x="14" y="-16" name="Pincer"><Ellipse width="28" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8704A" name="C"/></Fill></Shape>
+                <Shape x="6" y="-6" rotation="-0.6" name="Arm"><Rectangle width="8" height="22" cornerRadiusTL="4" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+            </Node>
+            <!-- legs: two alternating sets -->
+            <Node name="LegsA" id="0:5415">
+                <Shape x="-38" y="14" rotation="0.9" name="L1"><Rectangle width="7" height="26" cornerRadiusTL="3.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+                <Shape x="26" y="20" rotation="-0.5" name="R2"><Rectangle width="7" height="24" cornerRadiusTL="3.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+                <Shape x="-20" y="22" rotation="0.4" name="L3"><Rectangle width="7" height="22" cornerRadiusTL="3.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+            </Node>
+            <Node name="LegsB" id="0:5416">
+                <Shape x="38" y="14" rotation="-0.9" name="R1"><Rectangle width="7" height="26" cornerRadiusTL="3.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+                <Shape x="-26" y="20" rotation="0.5" name="L2"><Rectangle width="7" height="24" cornerRadiusTL="3.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+                <Shape x="20" y="22" rotation="-0.4" name="R3"><Rectangle width="7" height="22" cornerRadiusTL="3.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9603E" name="C"/></Fill></Shape>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Crab_Walk" id="0:5420">
+            <KeyedObject objectId="0:5415"><KeyedProperty property="y">
+                <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="15" value="-5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="-5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/>
+            </KeyedProperty><KeyedProperty property="x">
+                <KeyFrameDouble frame="0" value="-3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-3"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5416"><KeyedProperty property="y">
+                <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="45" value="-5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="105" value="-5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/>
+            </KeyedProperty><KeyedProperty property="x">
+                <KeyFrameDouble frame="0" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="-3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="-3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="3"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5410"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="15" value="81" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="45" value="81" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="75" value="81" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="105" value="81" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="84"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5413"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-0.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.18" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5414"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-0.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5411"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-0.1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5412"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="-0.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0.1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Ambient" id="0:5402">
+            <StateMachineLayer name="Main" id="0:5430"><EntryState x="0" y="0"><StateTransition stateToId="0:5431"/></EntryState><AnimationState x="200" y="0" animationId="0:5420" id="0:5431"/></StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== SNOW BRANCH (ShakeBranch, 120) ============================== -->
+    <!-- The supplied snowy branch, hinged at its trunk end (right). Shake: a soft bounce, a few clumps of loose
+         snow drop and fade, the branch settles. Flutter may add more snow particles below. -->
+    <Artboard x="800" y="0" defaultStateMachineId="0:5502" styleId="0:5501" viewModelId="0:5900" width="400" height="300" name="SnowBranch" id="0:5500">
+        <LayoutComponentStyle name="Artboard Style" id="0:5501"/>
+        <Node x="380" y="150" name="Branch" id="0:5510">
+            <Node x="-180" y="-22" opacity="0" name="Clump1" id="0:5511"><Shape name="S"><Ellipse width="34" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="F2FFFFFF" name="C"/></Fill></Shape></Node>
+            <Node x="-260" y="-36" opacity="0" name="Clump2" id="0:5512"><Shape name="S"><Ellipse width="24" height="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="F2FFFFFF" name="C"/></Fill></Shape></Node>
+            <Node x="-110" y="-30" opacity="0" name="Clump3" id="0:5513"><Shape name="S"><Ellipse width="20" height="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="F2FFFFFF" name="C"/></Fill></Shape></Node>
+            <Image assetId="0:5590" originX="1" originY="0.72" name="BranchImage"/>
+        </Node>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Branch_Still" id="0:5520">
+            <KeyedObject objectId="0:5510"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="120" name="Mountain_Snow_Branch" id="0:5521">
+            <KeyedObject objectId="0:5510"><KeyedProperty property="rotation">
+                <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="10" value="-0.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="24" value="0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="40" value="-0.035" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="58" value="0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="80" value="-0.008" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="104" value="0"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5511"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="12" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="96" value="0"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble frame="12" value="-22" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="96" value="170"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5512"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="108" value="0"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble frame="20" value="-36" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="108" value="160"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:5513"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="28" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="84" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="112" value="0"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble frame="28" value="-30" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="112" value="150"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Ambient" id="0:5502">
+            <StateMachineTrigger name="ShakeBranch" id="0:5530"/>
+            <StateMachineLayer name="Main" id="0:5531">
+                <AnyState x="0" y="-120">
+                    <StateTransition stateToId="0:5533"><TransitionTriggerCondition inputId="0:5530"/></StateTransition>
+                    <StateTransition stateToId="0:5533"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:5900-0:5901" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:5532"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:5520" id="0:5532"/>
+                <AnimationState x="400" y="0" animationId="0:5521" reset="true" id="0:5533"><StateTransition stateToId="0:5532" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <ImageAsset file="assets/mountain_branch_02.png" name="mountain_branch_02" id="0:5590"/>
+    <ViewModel defaultInstanceId="0:5902" name="Creatures" id="0:5900">
+        <ViewModelPropertyTrigger name="shakeBranch" id="0:5901"/>
+        <ViewModelInstance exports="true" name="Default" id="0:5902"><ViewModelInstanceTrigger viewModelPropertyId="0:5901"/></ViewModelInstance>
+    </ViewModel>
+</Rive>

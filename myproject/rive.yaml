@@ -1,0 +1,11 @@
+name: fulgens_mascot
+main: FulgensMascot
+output:
+  dir: build
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+exclude:
+  - exploration
+  - fulgens-input
+  - library

@@ -1,0 +1,7 @@
+name: fulgens_rewards
+main: BerryCollect
+output:
+  dir: build
+logs:
+  file: build/rive.log
+  problems: build/problems.log

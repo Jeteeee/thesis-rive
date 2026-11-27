@@ -1,0 +1,439 @@
+<Rive version="1" kind="fragment">
+    <!--
+        Fulgens UI feedback pieces (transparent). Flutter owns every number, label and decision: progress values,
+        streak counts, success/error meaning and the text that explains it. Basic buttons and card transitions
+        stay native Flutter animations. All artboards bind the shared view model "UI"; legacy inputs mirror it.
+    -->
+
+    <!-- ============================== SAVINGS JAR (progress 0..1) ============================== -->
+    <Artboard defaultStateMachineId="0:4002" styleId="0:4001" viewModelId="0:4900" width="320" height="380" name="SavingsJar" id="0:4000">
+        <LayoutComponentStyle name="Artboard Style" id="0:4001"/>
+        <!-- sparkles for the completion -->
+        <Node x="160" y="210" name="Sparkles">
+            <Node x="-120" y="-120" opacity="0" scaleX="0" scaleY="0" name="SpA" id="0:4040"><Shape name="S"><Star width="30" height="30" points="4" innerRadius="0.3" cornerRadius="2" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape></Node>
+            <Node x="124" y="-80" opacity="0" scaleX="0" scaleY="0" name="SpB" id="0:4041"><Shape name="S"><Star width="24" height="24" points="4" innerRadius="0.3" cornerRadius="2" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape></Node>
+            <Node x="112" y="70" opacity="0" scaleX="0" scaleY="0" name="SpC" id="0:4042"><Shape name="S"><Star width="20" height="20" points="4" innerRadius="0.3" cornerRadius="2" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape></Node>
+        </Node>
+        <Node x="160" y="210" name="Jar" id="0:4010">
+            <!-- glass highlights on top -->
+            <Shape x="-64" y="-10" name="Highlight"><Rectangle width="18" height="150" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="55FFFFFF" name="C"/></Fill></Shape>
+            <Shape x="-64" y="-104" name="HighlightDot"><Ellipse width="16" height="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="55FFFFFF" name="C"/></Fill></Shape>
+            <!-- lid -->
+            <Shape x="0" y="-132" name="Lid"><Rectangle width="164" height="34" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9A6444" name="C"/></Fill></Shape>
+            <Shape x="0" y="-140" name="LidSlot"><Rectangle width="54" height="8" cornerRadiusTL="4" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E3826" name="C"/></Fill></Shape>
+            <!-- coin fill, clipped to the inside of the jar -->
+            <Node name="Inside">
+                <ClippingShape sourceId="0:4012" name="Clip"/>
+                <Node x="0" y="250" name="Fill" id="0:4011">
+                    <Shape x="-60" y="-108" name="Bump1"><Ellipse width="52" height="34" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFEFC257" name="C"/></Fill></Shape>
+                    <Shape x="-12" y="-114" name="Bump2"><Ellipse width="56" height="36" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFF3C75B" name="C"/></Fill></Shape>
+                    <Shape x="40" y="-108" name="Bump3"><Ellipse width="54" height="34" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFEFC257" name="C"/></Fill></Shape>
+                    <Shape x="-34" y="-60" name="Dot1"><Ellipse width="30" height="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFBE7B0" name="C"/></Fill></Shape>
+                    <Shape x="38" y="-24" name="Dot2"><Ellipse width="30" height="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFBE7B0" name="C"/></Fill></Shape>
+                    <Shape x="-20" y="22" name="Dot3"><Ellipse width="30" height="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFBE7B0" name="C"/></Fill></Shape>
+                    <Shape x="0" y="20" name="Coins"><Rectangle width="200" height="250" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFF3C75B" name="C"/></Fill></Shape>
+                </Node>
+                <Shape name="InsideShape" id="0:4012"><Rectangle width="178" height="216" cornerRadiusTL="40" name="Path"/></Shape>
+            </Node>
+            <!-- the falling coin (CoinDrop): drops through the lid slot -->
+            <Node x="0" y="-230" opacity="0" name="DropCoin" id="0:4013">
+                <Shape name="Slot"><Rectangle width="10" height="22" cornerRadiusTL="5" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFBF0CE" name="C"/></Fill></Shape>
+                <Shape name="Face"><Ellipse width="38" height="38" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFF3C75B" name="C"/></Fill></Shape>
+                <Shape name="Rim"><Ellipse width="50" height="50" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFEFC257" name="C"/></Fill></Shape>
+            </Node>
+            <Shape name="Glass"><Rectangle width="196" height="232" cornerRadiusTL="46" name="Path"/><Fill name="Fill"><SolidColor colorValue="40D6F6FF" name="C"/></Fill></Shape>
+            <Shape name="GlassEdge"><Rectangle width="204" height="240" cornerRadiusTL="50" name="Path"/><Fill name="Fill"><SolidColor colorValue="40A9D9EE" name="C"/></Fill></Shape>
+            <Shape x="0" y="0" opacity="0" name="Glow" id="0:4014"><Ellipse width="320" height="340" name="Path"/><Fill name="Fill"><RadialGradient startX="0" startY="0" endX="170" endY="0" name="G"><GradientStop colorValue="99FFE7A0" position="0"/><GradientStop colorValue="00FFE7A0" position="1"/></RadialGradient></Fill></Shape>
+        </Node>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Jar_Empty" id="0:4020">
+            <KeyedObject objectId="0:4011"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="250"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Jar_Full" id="0:4021">
+            <KeyedObject objectId="0:4011"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Jar_Still" id="0:4022">
+            <KeyedObject objectId="0:4013"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4010"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <!-- a coin falls into the slot; the jar gives a small happy wobble (play when the real value went up) -->
+        <LinearAnimation loopValue="oneShot" fps="60" duration="45" name="Jar_CoinDrop" id="0:4023">
+            <KeyedObject objectId="0:4013">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="4" value="1" interpolationType="hold"/><KeyFrameDouble frame="20" value="0"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="-230" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="20" value="-140"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="14" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="0.3"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4010">
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="33" value="-0.03" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="0.01" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="45" value="0"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1.015" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="42" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <!-- goal reached (Flutter fires it when progress hits 1): a bounce, warm glow, sparkles, settles -->
+        <LinearAnimation loopValue="oneShot" fps="60" duration="90" name="Jar_Complete" id="0:4024">
+            <KeyedObject objectId="0:4010">
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="0.94" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="0.98" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="46" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="1.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="20" value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="1.01" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="46" value="1"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4014"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4040"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="14" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="14" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="0.5"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="14" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="26" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="0.5"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4041"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="84" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="20" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="84" value="0.5"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="20" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="32" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="84" value="0.5"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4042"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="26" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="88" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="38" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="88" value="0.5"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="38" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="88" value="0.5"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="ProgressController" id="0:4002">
+            <StateMachineNumber name="Progress" id="0:4030"/>
+            <StateMachineTrigger name="CoinDrop" id="0:4031"/>
+            <StateMachineTrigger name="CompleteJar" id="0:4032"/>
+            <StateMachineBool name="UseLegacyProgress" id="0:4033"/>
+            <!-- fill level: progress (view model) by default; the legacy Progress input when UseLegacyProgress is on -->
+            <StateMachineLayer name="Fill" id="0:4034">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4035"/></EntryState>
+                <BlendState1DViewModel x="200" y="0" id="0:4035">
+                    <BindablePropertyNumber><DataBindContext sourcePathIds="0:4900-0:4901" propertyKey="636"/></BindablePropertyNumber>
+                    <BlendAnimation1D animationId="0:4020" value="0"/>
+                    <BlendAnimation1D animationId="0:4021" value="1"/>
+                    <BlendStateTransition stateToId="0:4036"><TransitionBoolCondition inputId="0:4033" opValue="equal"/></BlendStateTransition>
+                </BlendState1DViewModel>
+                <BlendState1DInput x="400" y="0" inputId="0:4030" id="0:4036">
+                    <BlendAnimation1D animationId="0:4020" value="0"/>
+                    <BlendAnimation1D animationId="0:4021" value="1"/>
+                    <BlendStateTransition stateToId="0:4035"><TransitionBoolCondition inputId="0:4033" opValue="notEqual"/></BlendStateTransition>
+                </BlendState1DInput>
+            </StateMachineLayer>
+            <StateMachineLayer name="Events" id="0:4037">
+                <AnyState x="0" y="-120">
+                    <StateTransition stateToId="0:4039"><TransitionTriggerCondition inputId="0:4031"/></StateTransition>
+                    <StateTransition stateToId="0:4039"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4902" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:4043"><TransitionTriggerCondition inputId="0:4032"/></StateTransition>
+                    <StateTransition stateToId="0:4043"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4903" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4038"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4022" id="0:4038"/>
+                <AnimationState x="400" y="0" animationId="0:4023" reset="true" id="0:4039">
+                    <StateTransition stateToId="0:4038" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="400" y="120" animationId="0:4024" reset="true" id="0:4043">
+                    <StateTransition stateToId="0:4038" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== PROGRESS BAR + COMPLETE ============================== -->
+    <Artboard x="380" y="0" defaultStateMachineId="0:4102" styleId="0:4101" viewModelId="0:4900" width="440" height="100" name="ProgressBar" id="0:4100">
+        <LayoutComponentStyle name="Artboard Style" id="0:4101"/>
+        <Node x="220" y="50" name="Bar" id="0:4110">
+            <Node x="196" y="0" opacity="0" scaleX="0" scaleY="0" name="Done" id="0:4114">
+                <Shape name="Tick">
+                    <PointsPath isClosed="false" name="Path"><StraightVertex x="-8" y="0"/><StraightVertex x="-2" y="6" radius="2"/><StraightVertex x="9" y="-6"/></PointsPath>
+                    <Stroke thickness="5" cap="round" join="round" name="S"><SolidColor colorValue="FFFFFFFF" name="C"/></Stroke>
+                </Shape>
+                <Shape name="Dot"><Ellipse width="38" height="38" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3E9A64" name="C"/></Fill></Shape>
+                <Shape name="Halo"><Ellipse width="48" height="48" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFBF1DE" name="C"/></Fill></Shape>
+            </Node>
+            <Node name="TrackClip">
+                <ClippingShape sourceId="0:4112" name="Clip"/>
+                <Shape x="-260" y="0" rotation="0.5" name="Shine" id="0:4113"><Rectangle width="22" height="90" cornerRadiusTL="11" name="Path"/><Fill name="Fill"><SolidColor colorValue="80FFFFFF" name="C"/></Fill></Shape>
+                <Node x="-190" y="0" scaleX="0" name="Fill" id="0:4111">
+                    <Shape x="190" y="0" name="FillShape"><Rectangle width="380" height="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3E9A64" name="C"/></Fill></Shape>
+                </Node>
+                <Shape name="Track" id="0:4112"><Rectangle width="380" height="28" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9E2D6" name="C"/></Fill></Shape>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Bar_Empty" id="0:4120"><KeyedObject objectId="0:4111"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Bar_Full" id="0:4121"><KeyedObject objectId="0:4111"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Bar_Rest" id="0:4122">
+            <KeyedObject objectId="0:4110"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <!-- Progress_Complete (60): small overshoot, highlight sweep, completion dot; stays completed -->
+        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Progress_Complete" id="0:4123">
+            <KeyedObject objectId="0:4110">
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="12" value="1.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="0.99" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="38" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="12" value="1.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="26" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="38" value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4113"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="-260" interpolationType="hold"/><KeyFrameDouble frame="8" value="-260" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="260"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4114">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="16" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="16" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="28" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="16" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="28" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Progress_Uncomplete" id="0:4124">
+            <KeyedObject objectId="0:4114"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="0"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4110"><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="ProgressController" id="0:4102">
+            <StateMachineNumber name="Progress" id="0:4130"/>
+            <StateMachineTrigger name="CompleteProgress" id="0:4131"/>
+            <StateMachineTrigger name="ResetProgress" id="0:4132"/>
+            <StateMachineBool name="UseLegacyProgress" id="0:4133"/>
+            <StateMachineLayer name="Fill" id="0:4134">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4135"/></EntryState>
+                <BlendState1DViewModel x="200" y="0" id="0:4135">
+                    <BindablePropertyNumber><DataBindContext sourcePathIds="0:4900-0:4901" propertyKey="636"/></BindablePropertyNumber>
+                    <BlendAnimation1D animationId="0:4120" value="0"/>
+                    <BlendAnimation1D animationId="0:4121" value="1"/>
+                    <BlendStateTransition stateToId="0:4136"><TransitionBoolCondition inputId="0:4133" opValue="equal"/></BlendStateTransition>
+                </BlendState1DViewModel>
+                <BlendState1DInput x="400" y="0" inputId="0:4130" id="0:4136">
+                    <BlendAnimation1D animationId="0:4120" value="0"/>
+                    <BlendAnimation1D animationId="0:4121" value="1"/>
+                    <BlendStateTransition stateToId="0:4135"><TransitionBoolCondition inputId="0:4133" opValue="notEqual"/></BlendStateTransition>
+                </BlendState1DInput>
+            </StateMachineLayer>
+            <StateMachineLayer name="Events" id="0:4137">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4138"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4122" id="0:4138">
+                    <StateTransition stateToId="0:4139"><TransitionTriggerCondition inputId="0:4131"/></StateTransition>
+                    <StateTransition stateToId="0:4139"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4904" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="0" animationId="0:4123" reset="true" id="0:4139">
+                    <StateTransition stateToId="0:4140" duration="150"><TransitionTriggerCondition inputId="0:4132"/></StateTransition>
+                    <StateTransition stateToId="0:4140" duration="150"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4905" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState x="600" y="0" animationId="0:4124" id="0:4140">
+                    <StateTransition stateToId="0:4138"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== STREAK FLAME ============================== -->
+    <!-- A soft, friendly flame. Idle flickers gently; IncreaseStreak a small bounce; StreakMilestone a bigger,
+         still calm celebration. No countdowns, no "lost streak" animation. -->
+    <Artboard x="880" y="0" defaultStateMachineId="0:4202" styleId="0:4201" viewModelId="0:4900" width="220" height="270" name="StreakFlame" id="0:4200">
+        <LayoutComponentStyle name="Artboard Style" id="0:4201"/>
+        <Node x="110" y="150" name="Sparkles">
+            <Node x="-78" y="-70" opacity="0" scaleX="0" scaleY="0" name="SpA" id="0:4240"><Shape name="S"><Star width="24" height="24" points="4" innerRadius="0.3" cornerRadius="2" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape></Node>
+            <Node x="80" y="-56" opacity="0" scaleX="0" scaleY="0" name="SpB" id="0:4241"><Shape name="S"><Star width="20" height="20" points="4" innerRadius="0.3" cornerRadius="2" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill></Shape></Node>
+            <Node x="66" y="50" opacity="0" scaleX="0" scaleY="0" name="SpC" id="0:4242"><Shape name="S"><Ellipse width="12" height="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFF08A8A" name="C"/></Fill></Shape></Node>
+            <Node x="-72" y="46" opacity="0" scaleX="0" scaleY="0" name="SpD" id="0:4243"><Shape name="S"><Ellipse width="12" height="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6FC8F5" name="C"/></Fill></Shape></Node>
+        </Node>
+        <Node x="110" y="240" name="FlameRoot" id="0:4210">
+            <Node name="Flame" id="0:4211">
+                <Node y="-20" name="Core" id="0:4212">
+                    <Shape name="CoreShape">
+                        <PointsPath isClosed="true" name="Path"><StraightVertex x="0" y="-62" radius="10"/><StraightVertex x="26" y="-10" radius="26"/><StraightVertex x="0" y="12" radius="20"/><StraightVertex x="-26" y="-10" radius="26"/></PointsPath>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF1C4" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node y="-10" name="Inner" id="0:4213">
+                    <Shape name="InnerShape">
+                        <PointsPath isClosed="true" name="Path"><StraightVertex x="4" y="-110" radius="14"/><StraightVertex x="46" y="-36" radius="40"/><StraightVertex x="0" y="14" radius="32"/><StraightVertex x="-46" y="-36" radius="40"/></PointsPath>
+                        <Fill name="Fill"><SolidColor colorValue="FFFDCB3E" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node name="Outer" id="0:4214">
+                    <Shape name="OuterShape">
+                        <PointsPath isClosed="true" name="Path"><StraightVertex x="10" y="-168" radius="18"/><StraightVertex x="70" y="-62" radius="64"/><StraightVertex x="0" y="6" radius="46"/><StraightVertex x="-70" y="-62" radius="64"/><StraightVertex x="-30" y="-120" radius="18"/></PointsPath>
+                        <Fill name="Fill"><SolidColor colorValue="FFF28C38" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Shape y="-60" opacity="0" name="Glow" id="0:4215"><Ellipse width="230" height="230" name="Path"/><Fill name="Fill"><RadialGradient startX="0" startY="0" endX="115" endY="0" name="G"><GradientStop colorValue="99FFE7A0" position="0"/><GradientStop colorValue="00FFE7A0" position="1"/></RadialGradient></Fill></Shape>
+            </Node>
+        </Node>
+        <!-- Streak_Idle (120 loop): inner layers flicker out of phase, the tip sways -->
+        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Streak_Idle" id="0:4220">
+            <KeyedObject objectId="0:4214">
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="1.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.98" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="1.03" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="0.98" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="1"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="0.035" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="-0.035" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4213">
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="0.95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="50" value="1.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="84" value="0.97" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="1"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="-0.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="0.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4212">
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="76" value="0.94" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="1"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Streak_Rest" id="0:4221">
+            <KeyedObject objectId="0:4210"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="240"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1"/></KeyedProperty><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4215"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <!-- Streak_Increase (60): hop, a little bigger, warm glow, back -->
+        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Streak_Increase" id="0:4222">
+            <KeyedObject objectId="0:4210">
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="14" value="225" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="26" value="240"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="6" value="1.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="16" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="28" value="1.05" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="6" value="0.92" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="16" value="1.16" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="28" value="1.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4215"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="14" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="58" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <!-- Streak_Milestone (120): a bigger lift and sway, sparkles around, settles into the normal flame -->
+        <LinearAnimation loopValue="oneShot" fps="60" duration="120" name="Streak_Milestone" id="0:4223">
+            <KeyedObject objectId="0:4210">
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="18" value="219" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="32" value="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="44" value="231" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="54" value="240"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="1.1" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.13" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="110" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="8" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1.17" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="110" value="1"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="50" value="-0.07" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="96" value="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4215"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="110" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4240"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="18" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="30" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.4"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="30" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.4"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4241"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="24" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="104" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="36" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="104" value="0.4"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="36" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="104" value="0.4"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4242"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="28" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.4"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="40" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="100" value="0.4"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4243"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="22" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="98" value="0"/></KeyedProperty><KeyedProperty property="scaleX"><KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="34" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="98" value="0.4"/></KeyedProperty><KeyedProperty property="scaleY"><KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="34" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="98" value="0.4"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="ProgressController" id="0:4202">
+            <StateMachineTrigger name="IncreaseStreak" id="0:4230"/>
+            <StateMachineTrigger name="StreakMilestone" id="0:4231"/>
+            <StateMachineLayer name="Idle" id="0:4232">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4233"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4220" id="0:4233"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Events" id="0:4234">
+                <AnyState x="0" y="-120">
+                    <StateTransition stateToId="0:4236"><TransitionTriggerCondition inputId="0:4230"/></StateTransition>
+                    <StateTransition stateToId="0:4236"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4906" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:4237"><TransitionTriggerCondition inputId="0:4231"/></StateTransition>
+                    <StateTransition stateToId="0:4237"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4907" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4235"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4221" id="0:4235"/>
+                <AnimationState x="400" y="0" animationId="0:4222" reset="true" id="0:4236"><StateTransition stateToId="0:4235" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+                <AnimationState x="400" y="120" animationId="0:4223" reset="true" id="0:4237"><StateTransition stateToId="0:4235" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/></AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== TRANSACTION SUCCESS (48) ============================== -->
+    <!-- Plays when shown (Flutter shows it only after a confirmed success); ShowSuccess replays it. -->
+    <Artboard x="1160" y="0" defaultStateMachineId="0:4302" styleId="0:4301" viewModelId="0:4900" width="200" height="200" name="TransactionSuccess" id="0:4300">
+        <LayoutComponentStyle name="Artboard Style" id="0:4301"/>
+        <Node x="100" y="100" scaleX="0" scaleY="0" name="Badge" id="0:4310">
+            <Shape name="Check">
+                <PointsPath isClosed="false" name="Path"><StraightVertex x="-30" y="2"/><StraightVertex x="-8" y="24" radius="4"/><StraightVertex x="32" y="-20"/></PointsPath>
+                <Stroke thickness="14" cap="round" join="round" name="S"><SolidColor colorValue="FFFFFFFF" name="C"/><TrimPath start="0" end="0" modeValue="sequential" name="Trim" id="0:4311"/></Stroke>
+            </Shape>
+            <Shape name="Disc"><Ellipse width="128" height="128" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3E9A64" name="C"/></Fill></Shape>
+            <Shape opacity="0" name="Ring" id="0:4312"><Ellipse width="128" height="128" name="Path"/><Fill name="Fill"><SolidColor colorValue="663E9A64" name="C"/></Fill></Shape>
+        </Node>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="48" name="Transaction_Success" id="0:4320">
+            <KeyedObject objectId="0:4310">
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="14" value="1.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="14" value="1.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="24" value="0.96" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4311"><KeyedProperty property="end"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="12" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4312">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="14" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="46" value="0"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="14" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="46" value="1.45"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="14" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="46" value="1.45"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="FeedbackController" id="0:4302">
+            <StateMachineTrigger name="ShowSuccess" id="0:4330"/>
+            <StateMachineLayer name="Main" id="0:4331">
+                <AnyState x="0" y="-120">
+                    <StateTransition stateToId="0:4332"><TransitionTriggerCondition inputId="0:4330"/></StateTransition>
+                    <StateTransition stateToId="0:4332"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4908" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4332"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4320" reset="true" id="0:4332"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== TRANSACTION ERROR (48) ============================== -->
+    <!-- A soft amber "info" sign with a small, slow side-to-side settle. Always paired with Flutter text
+         explaining what happened. No red alarm, no strong shake, no flashing. -->
+    <Artboard x="1400" y="0" defaultStateMachineId="0:4402" styleId="0:4401" viewModelId="0:4900" width="200" height="200" name="TransactionError" id="0:4400">
+        <LayoutComponentStyle name="Artboard Style" id="0:4401"/>
+        <Node x="100" y="100" scaleX="0" scaleY="0" name="Badge" id="0:4410">
+            <Shape y="-26" name="InfoDot"><Ellipse width="18" height="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape y="12" name="InfoBar"><Rectangle width="16" height="46" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+            <Shape name="Disc"><Ellipse width="128" height="128" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE0A63A" name="C"/></Fill></Shape>
+        </Node>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="48" name="Transaction_Error" id="0:4420">
+            <KeyedObject objectId="0:4410">
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="12" value="1.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="22" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="12" value="1.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="22" value="1"/></KeyedProperty>
+                <KeyedProperty property="x"><KeyFrameDouble frame="0" value="100" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="16" value="100" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="22" value="106" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="29" value="95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="36" value="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="44" value="100"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="FeedbackController" id="0:4402">
+            <StateMachineTrigger name="ShowError" id="0:4430"/>
+            <StateMachineLayer name="Main" id="0:4431">
+                <AnyState x="0" y="-120">
+                    <StateTransition stateToId="0:4432"><TransitionTriggerCondition inputId="0:4430"/></StateTransition>
+                    <StateTransition stateToId="0:4432"><TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:4900-0:4909" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4432"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4420" reset="true" id="0:4432"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== FULGENS LOADING (120 loop) ============================== -->
+    <!-- Fulgens's real head art (no body): breathing bob, delayed ear wiggle, a glance, a blink, a tail swish
+         peeking from behind. No percentage, no fake progress. -->
+    <Artboard x="1640" y="0" defaultStateMachineId="0:4502" styleId="0:4501" width="300" height="300" name="FulgensLoading" id="0:4500">
+        <LayoutComponentStyle name="Artboard Style" id="0:4501"/>
+        <Node x="150" y="268" scaleX="0.3" scaleY="0.3" name="Fit">
+            <Node x="0" y="0" name="Head" id="0:4510">
+                <Node x="-124" y="-382" name="BrowL"><Image assetId="0:4591" scaleX="0.93" scaleY="0.93" name="BrowImageL"/></Node>
+                <Node x="124" y="-382" name="BrowR"><Image assetId="0:4592" scaleX="0.93" scaleY="0.93" name="BrowImageR"/></Node>
+                <Node x="-134" y="-247" name="EyeL" id="0:4511"><Node name="LookL" id="0:4513"><Image assetId="0:4593" name="EyeImageL"/></Node></Node>
+                <Node x="134" y="-247" name="EyeR" id="0:4512"><Node name="LookR" id="0:4514"><Image assetId="0:4594" name="EyeImageR"/></Node></Node>
+                <Node x="0" y="-211" name="Mouth"><Image assetId="0:4595" scaleX="1.05" scaleY="1.05" name="SmileImage"/></Node>
+                <Image assetId="0:4590" x="0" y="-342" scaleX="1.61" scaleY="1.61" name="HeadImage"/>
+                <Node x="-239" y="-344" name="EarL" id="0:4515"><Image assetId="0:4596" x="-64.5" y="-86" scaleX="1.27" scaleY="1.27" name="EarImageL"/></Node>
+                <Node x="239" y="-344" name="EarR" id="0:4516"><Image assetId="0:4597" x="64.5" y="-86" scaleX="1.27" scaleY="1.27" name="EarImageR"/></Node>
+            </Node>
+            <Node x="220" y="-80" rotation="1.2" name="Tail" id="0:4517">
+                <Image assetId="0:4598" x="-156" y="-165" rotation="-0.45" scaleX="1.1" scaleY="1.1" name="TailImage"/>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Fulgens_Loading" id="0:4520">
+            <KeyedObject objectId="0:4510">
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="-14" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="-14" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="40" value="0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="80" value="-0.04" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:4515"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="12" value="0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="42" value="-0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="72" value="0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="102" value="-0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4516"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="16" value="-0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="46" value="0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="76" value="-0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="106" value="0.06" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4517"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="1.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="1.34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="60" value="1.16" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="90" value="1.32" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="1.2"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4513"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="-12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="50" value="-12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="96" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4514"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="20" value="-12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="50" value="-12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="70" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="96" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4511"><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="63" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="69" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:4512"><KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="56" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.55" y1="0.085" x2="0.68" y2="0.53"/></KeyFrameDouble><KeyFrameDouble frame="60" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="63" value="0.08" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.46" x2="0.45" y2="0.94"/></KeyFrameDouble><KeyFrameDouble frame="69" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="LoadingController" id="0:4502">
+            <StateMachineLayer name="Main" id="0:4530">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:4531"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:4520" id="0:4531"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <ImageAsset file="assets/parts/head.png" name="head" id="0:4590"/>
+    <ImageAsset file="assets/parts/brow_l.png" name="brow_l" id="0:4591"/>
+    <ImageAsset file="assets/parts/brow_r.png" name="brow_r" id="0:4592"/>
+    <ImageAsset file="assets/parts/eye_l.png" name="eye_l" id="0:4593"/>
+    <ImageAsset file="assets/parts/eye_r.png" name="eye_r" id="0:4594"/>
+    <ImageAsset file="assets/parts/mouth_smile.png" name="mouth_smile" id="0:4595"/>
+    <ImageAsset file="assets/parts/ear_l.png" name="ear_l" id="0:4596"/>
+    <ImageAsset file="assets/parts/ear_r.png" name="ear_r" id="0:4597"/>
+    <ImageAsset file="assets/parts/tail.png" name="tail" id="0:4598"/>
+
+    <ViewModel defaultInstanceId="0:4910" name="UI" id="0:4900">
+        <ViewModelPropertyNumber name="progress" id="0:4901"/>
+        <ViewModelPropertyTrigger name="coinDrop" id="0:4902"/>
+        <ViewModelPropertyTrigger name="completeJar" id="0:4903"/>
+        <ViewModelPropertyTrigger name="completeProgress" id="0:4904"/>
+        <ViewModelPropertyTrigger name="resetProgress" id="0:4905"/>
+        <ViewModelPropertyTrigger name="increaseStreak" id="0:4906"/>
+        <ViewModelPropertyTrigger name="streakMilestone" id="0:4907"/>
+        <ViewModelPropertyTrigger name="showSuccess" id="0:4908"/>
+        <ViewModelPropertyTrigger name="showError" id="0:4909"/>
+        <ViewModelInstance exports="true" name="Default" id="0:4910">
+            <ViewModelInstanceNumber viewModelPropertyId="0:4901"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4902"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4903"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4904"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4905"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4906"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4907"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4908"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:4909"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

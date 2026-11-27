@@ -1,0 +1,7 @@
+name: beach_exploration
+main: BeachBack
+output:
+  dir: build
+logs:
+  file: build/rive.log
+  problems: build/problems.log

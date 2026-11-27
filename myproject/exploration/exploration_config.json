@@ -1,0 +1,61 @@
+{
+  "_comment": "Side-scrolling exploration configuration for Flutter. Units: scene pixels of the 1080x1920 biome artboards. See exploration/INTEGRATION.md.",
+  "scene": { "width": 1080, "height": 1920 },
+  "mascot": {
+    "file": "assets/game/mascotAnimations/fulgens_explorer.riv",
+    "artboard": "FulgensExplorer",
+    "stateMachine": "ExplorationController",
+    "artboardSize": [512, 640],
+    "groundAnchor": [256, 620],
+    "sceneFeet": [432, 1500],
+    "sceneScale": 0.9,
+    "walkGroundSpeedPerArtboardScale": 105.6,
+    "walkGroundSpeedAtSceneScale": 95.04,
+    "walkCycleSeconds": 1.2,
+    "strideScenePx": 57.0
+  },
+  "biomes": {
+    "forest": {
+      "file": "assets/game/exploration/forest/forest_exploration.riv",
+      "backArtboard": "ForestBack", "frontArtboard": "ForestFront", "viewModel": "Exploration",
+      "groundTopY": 1238,
+      "layers": [
+        { "name": "L0_Distant",   "artboard": "ForestBack",  "parallax": 0.10, "stripWidth": 1247 },
+        { "name": "L2_BackTrees", "artboard": "ForestBack",  "parallax": 0.30, "stripWidth": 2160 },
+        { "name": "L3_Midground", "artboard": "ForestBack",  "parallax": 0.60, "stripWidth": 3240, "segments": ["A woodland entrance", "B dense woodland", "C berry grove", "D sunny clearing"] },
+        { "name": "L4_Ground",    "artboard": "ForestBack",  "parallax": 1.00, "stripWidth": 884 },
+        { "name": "L5_Plane",     "artboard": "ForestBack",  "parallax": 1.00, "stripWidth": 3726 },
+        { "name": "L6_Front",     "artboard": "ForestFront", "parallax": 1.20, "stripWidth": 5400 }
+      ]
+    },
+    "mountain": {
+      "file": "assets/game/exploration/mountain/mountain_exploration.riv",
+      "backArtboard": "MountainBack", "frontArtboard": "MountainFront", "viewModel": "Exploration",
+      "groundTopY": 1238,
+      "layers": [
+        { "name": "L0_Sky",       "artboard": "MountainBack",  "parallax": 0.05, "stripWidth": 1500 },
+        { "name": "L1_Ranges",    "artboard": "MountainBack",  "parallax": 0.15, "stripWidth": 2700 },
+        { "name": "L1b_Ridge",    "artboard": "MountainBack",  "parallax": 0.20, "stripWidth": 1632 },
+        { "name": "L2_BackPines", "artboard": "MountainBack",  "parallax": 0.30, "stripWidth": 2160 },
+        { "name": "L3_Midground", "artboard": "MountainBack",  "parallax": 0.60, "stripWidth": 3240, "segments": ["A mountain forest entrance", "B snowy woodland", "C mountain viewpoint", "D winter berry grove"] },
+        { "name": "L4_Ground",    "artboard": "MountainBack",  "parallax": 1.00, "stripWidth": 1263 },
+        { "name": "L5_Plane",     "artboard": "MountainBack",  "parallax": 1.00, "stripWidth": 3726 },
+        { "name": "L6_Front",     "artboard": "MountainFront", "parallax": 1.20, "stripWidth": 5400 }
+      ]
+    },
+    "beach": {
+      "file": "assets/game/exploration/beach/beach_exploration.riv",
+      "backArtboard": "BeachBack", "frontArtboard": "BeachFront", "viewModel": "Exploration",
+      "groundTopY": 1238,
+      "layers": [
+        { "name": "L0_Sky",        "artboard": "BeachBack",  "parallax": 0.05, "stripWidth": 768 },
+        { "name": "L1_Ocean",      "artboard": "BeachBack",  "parallax": 0.15, "stripWidth": 1874 },
+        { "name": "L2_BackPalms",  "artboard": "BeachBack",  "parallax": 0.30, "stripWidth": 2160 },
+        { "name": "L3_Midground",  "artboard": "BeachBack",  "parallax": 0.60, "stripWidth": 3240, "segments": ["A tropical entrance", "B open coastline", "C coastal vegetation", "D shell beach"] },
+        { "name": "L4_Ground",     "artboard": "BeachBack",  "parallax": 1.00, "stripWidth": 882 },
+        { "name": "L5_Plane",      "artboard": "BeachBack",  "parallax": 1.00, "stripWidth": 3726 },
+        { "name": "L6_Front",      "artboard": "BeachFront", "parallax": 1.20, "stripWidth": 5400 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<Rive version="1" kind="fragment">
+    <!--
+        Exploration demos (Rive-only previews of the intended Flutter composition, not the production system).
+        Each biome demo stacks: <Biome>Back, Fulgens (FulgensExplorer playing Explore_Walk), <Biome>Front.
+        The biome artboards scroll by their own autoScroll loops, which run at the ground speed that matches
+        Explore_Walk at mascot scale 0.9 (95.04 px/s), so the feet stay planted on the scrolling ground.
+        Fulgens: feet (artboard anchor 256,620) at screen (432, 1500); scale 0.9.
+        The sources here are copies: run ./sync.sh to refresh them from ../explorer and ../<biome>_exploration.
+    -->
+    <Artboard x="-1300" y="0" styleId="0:9001" width="1080" height="1920" name="ForestDemo" id="0:9000">
+        <LayoutComponentStyle name="Artboard Style" id="0:9001"/>
+        <NestedArtboard artboardId="0:6500" isStateful="true" name="ForestFront" id="0:9010">
+            <NestedStateMachine animationId="0:6503" name="Environment"/>
+            <ViewModelInstance viewModelId="0:6900" exports="true" name="ForestFront Demo" id="0:9020">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:6901"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:6902"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+        <Node x="432" y="1500" scaleX="0.9" scaleY="0.9" name="Fulgens" id="0:9011">
+            <NestedArtboard artboardId="0:1000" x="-256" y="-620" name="FulgensExplorer" id="0:9012">
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+            </NestedArtboard>
+        </Node>
+        <NestedArtboard artboardId="0:6000" isStateful="true" name="ForestBack" id="0:9013">
+            <NestedStateMachine animationId="0:6003" name="Environment"/>
+            <ViewModelInstance viewModelId="0:6900" exports="true" name="ForestBack Demo" id="0:9021">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:6901"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:6902"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+    </Artboard>
+
+    <Artboard x="-1300" y="2100" styleId="0:9101" width="1080" height="1920" name="MountainDemo" id="0:9100">
+        <LayoutComponentStyle name="Artboard Style" id="0:9101"/>
+        <NestedArtboard artboardId="0:7500" isStateful="true" name="MountainFront" id="0:9110">
+            <NestedStateMachine animationId="0:7503" name="Environment"/>
+            <ViewModelInstance viewModelId="0:7900" exports="true" name="MountainFront Demo" id="0:9120">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:7901"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:7902"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+        <Node x="432" y="1500" scaleX="0.9" scaleY="0.9" name="Fulgens" id="0:9111">
+            <NestedArtboard artboardId="0:1000" x="-256" y="-620" name="FulgensExplorer" id="0:9112">
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+            </NestedArtboard>
+        </Node>
+        <NestedArtboard artboardId="0:7000" isStateful="true" name="MountainBack" id="0:9113">
+            <NestedStateMachine animationId="0:7003" name="Environment"/>
+            <ViewModelInstance viewModelId="0:7900" exports="true" name="MountainBack Demo" id="0:9121">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:7901"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:7902"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+    </Artboard>
+    <Artboard x="-1300" y="4200" styleId="0:9201" width="1080" height="1920" name="BeachDemo" id="0:9200">
+        <LayoutComponentStyle name="Artboard Style" id="0:9201"/>
+        <NestedArtboard artboardId="0:8500" isStateful="true" name="BeachFront" id="0:9210">
+            <NestedStateMachine animationId="0:8503" name="Environment"/>
+            <ViewModelInstance viewModelId="0:8900" exports="true" name="BeachFront Demo" id="0:9220">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:8901"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:8902"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+        <Node x="432" y="1500" scaleX="0.9" scaleY="0.9" name="Fulgens" id="0:9211">
+            <NestedArtboard artboardId="0:1000" x="-256" y="-620" name="FulgensExplorer" id="0:9212">
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+            </NestedArtboard>
+        </Node>
+        <NestedArtboard artboardId="0:8000" isStateful="true" name="BeachBack" id="0:9213">
+            <NestedStateMachine animationId="0:8003" name="Environment"/>
+            <ViewModelInstance viewModelId="0:8900" exports="true" name="BeachBack Demo" id="0:9221">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:8901"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:8902"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+    </Artboard>
+</Rive>

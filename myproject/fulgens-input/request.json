@@ -1,0 +1,13 @@
+{
+  "id": "happy_gift",
+  "character": "Fulgens red panda",
+  "duration": 3,
+  "fps": 60,
+  "artboard": "FulgensMascot",
+  "animation": "Happy_Gift",
+  "stateMachine": "MascotController",
+  "trigger": "Celebrate",
+  "playback": "one-shot",
+  "description": "Happy and excited after receiving a gift; no physical gift box. Preserve original design and transparent background.",
+  "beats": ["0-0.35s surprise, eyes widen and ears perk", "0.35-0.75s anticipation, paws rise", "0.75-1.30s joyful jump, open smile", "1.30-2.20s two smaller excited bounces", "2.20-3.00s settle, both eyes blink, warm smile"]
+}

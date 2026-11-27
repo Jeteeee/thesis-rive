@@ -1,0 +1,7 @@
+name: mountain_exploration
+main: MountainBack
+output:
+  dir: build
+logs:
+  file: build/rive.log
+  problems: build/problems.log

@@ -1,0 +1,353 @@
+<Rive version="1" kind="fragment">
+    <!--
+        Beach side-scrolling exploration environment (1080 x 1920 portrait). Same system as forest and mountain:
+          BeachBack  - sky gradient + L0 sky clouds (0.05), L1 ocean horizon with islands (0.15),
+                       L2 background palms (0.30), L3 midground (0.60), L4 sand (1.00), L5 walking-plane props (1.00)
+          BeachFront - L6 near occluders (1.20)
+        x = -((distance * parallax) mod W) via modulo range mappers on view model `distance`; `autoScroll` loops
+        at 95.04 px/s of ground (Explore_Walk at mascot scale 0.9). Fulgens: feet at (432, 1500), scale 0.9.
+        Scenery: cutouts/strips from the supplied beach art (assets/beach). Fulgens stays on the sand.
+        Midground segments: A tropical entrance | B open coastline | C coastal vegetation | D shell beach.
+    -->
+
+    <!-- ============================== BEACH BACK ============================== -->
+    <Artboard isComponent="true" x="0" y="4200" defaultStateMachineId="0:8003" styleId="0:8001" viewModelId="0:8900" width="1080" height="1920" name="BeachBack" id="0:8000">
+        <LayoutComponentStyle name="Artboard Style" id="0:8001"/>
+
+        <!-- L5 walking plane (W 3726) -->
+        <Node name="L5_Plane" id="0:8050">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8957"/>
+            <Node name="L5_Auto" id="0:8051">
+                <Node x="0" name="Copy0">
+                    <Image assetId="0:8414" x="600" y="1432" originY="1" scaleX="0.7" scaleY="0.7" name="Snail"/>
+                    <Image assetId="0:8418" x="1700" y="1438" originY="1" scaleX="0.8" scaleY="0.8" name="Driftwood"/>
+                    <Image assetId="0:8416" x="2900" y="1432" originY="1" scaleX="0.6" scaleY="0.6" name="Scallop"/>
+                </Node>
+                <Node x="3726" name="Copy1">
+                    <Image assetId="0:8414" x="600" y="1432" originY="1" scaleX="0.7" scaleY="0.7" name="Snail"/>
+                    <Image assetId="0:8418" x="1700" y="1438" originY="1" scaleX="0.8" scaleY="0.8" name="Driftwood"/>
+                    <Image assetId="0:8416" x="2900" y="1432" originY="1" scaleX="0.6" scaleY="0.6" name="Scallop"/>
+                </Node>
+                <Node x="7452" name="Copy2">
+                    <Image assetId="0:8414" x="600" y="1432" originY="1" scaleX="0.7" scaleY="0.7" name="Snail"/>
+                    <Image assetId="0:8418" x="1700" y="1438" originY="1" scaleX="0.8" scaleY="0.8" name="Driftwood"/>
+                    <Image assetId="0:8416" x="2900" y="1432" originY="1" scaleX="0.6" scaleY="0.6" name="Scallop"/>
+                </Node>
+            </Node>
+        </Node>
+
+        <!-- L4 sand (W 882) -->
+        <Node name="L4_Ground" id="0:8040">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8956"/>
+            <Node name="L4_Auto" id="0:8041">
+                <Image assetId="0:8402" x="0" y="1238" originX="0" originY="0" scaleX="1.804" scaleY="1.804" name="Ground0"/>
+                <Image assetId="0:8402" x="882" y="1238" originX="0" originY="0" scaleX="1.804" scaleY="1.804" name="Ground1"/>
+                <Image assetId="0:8402" x="1764" y="1238" originX="0" originY="0" scaleX="1.804" scaleY="1.804" name="Ground2"/>
+            </Node>
+        </Node>
+
+        <!-- L3 midground (W 3240) -->
+        <Node name="L3_Midground" id="0:8030">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8955"/>
+            <Node name="L3_Auto" id="0:8031">
+                <Node x="0" name="Copy0">
+                    <Image assetId="0:8404" x="260" y="1312" originY="1" scaleX="1.9" scaleY="1.9" name="A_Palm01" id="0:8630"/>
+                    <Image assetId="0:8409" x="580" y="1300" originY="1" name="A_FlowerBush" id="0:8610"/>
+                    <Image assetId="0:8410" x="1000" y="1298" originY="1" scaleX="0.9" scaleY="0.9" name="B_DuneGrass" id="0:8640"/>
+                    <Image assetId="0:8415" x="1300" y="1296" originY="1" scaleX="0.6" scaleY="0.6" name="B_Shells"/>
+                    <Image assetId="0:8408" x="1700" y="1305" originY="1" scaleX="1.1" scaleY="1.1" name="C_Bush"/>
+                    <Image assetId="0:8405" x="1960" y="1312" originY="1" scaleX="1.9" scaleY="1.9" name="C_Palm02" id="0:8633"/>
+                    <Image assetId="0:8409" x="2260" y="1300" originY="1" name="C_FlowerBush" id="0:8611"/>
+                    <Image assetId="0:8412" x="2600" y="1302" originY="1" name="D_Rock"/>
+                    <Image assetId="0:8417" x="2900" y="1300" originY="1" scaleX="0.9" scaleY="0.9" name="D_Driftwood"/>
+                    <Image assetId="0:8413" x="3130" y="1298" originY="1" scaleX="0.6" scaleY="0.6" name="D_Shells"/>
+                </Node>
+                <Node x="3240" name="Copy1">
+                    <Image assetId="0:8404" x="260" y="1312" originY="1" scaleX="1.9" scaleY="1.9" name="A_Palm01" id="0:8631"/>
+                    <Image assetId="0:8409" x="580" y="1300" originY="1" name="A_FlowerBush" id="0:8612"/>
+                    <Image assetId="0:8410" x="1000" y="1298" originY="1" scaleX="0.9" scaleY="0.9" name="B_DuneGrass" id="0:8641"/>
+                    <Image assetId="0:8415" x="1300" y="1296" originY="1" scaleX="0.6" scaleY="0.6" name="B_Shells"/>
+                    <Image assetId="0:8408" x="1700" y="1305" originY="1" scaleX="1.1" scaleY="1.1" name="C_Bush"/>
+                    <Image assetId="0:8405" x="1960" y="1312" originY="1" scaleX="1.9" scaleY="1.9" name="C_Palm02" id="0:8634"/>
+                    <Image assetId="0:8409" x="2260" y="1300" originY="1" name="C_FlowerBush" id="0:8613"/>
+                    <Image assetId="0:8412" x="2600" y="1302" originY="1" name="D_Rock"/>
+                    <Image assetId="0:8417" x="2900" y="1300" originY="1" scaleX="0.9" scaleY="0.9" name="D_Driftwood"/>
+                    <Image assetId="0:8413" x="3130" y="1298" originY="1" scaleX="0.6" scaleY="0.6" name="D_Shells"/>
+                </Node>
+                <Node x="6480" name="Copy2">
+                    <Image assetId="0:8404" x="260" y="1312" originY="1" scaleX="1.9" scaleY="1.9" name="A_Palm01" id="0:8632"/>
+                    <Image assetId="0:8409" x="580" y="1300" originY="1" name="A_FlowerBush" id="0:8614"/>
+                    <Image assetId="0:8410" x="1000" y="1298" originY="1" scaleX="0.9" scaleY="0.9" name="B_DuneGrass" id="0:8642"/>
+                    <Image assetId="0:8415" x="1300" y="1296" originY="1" scaleX="0.6" scaleY="0.6" name="B_Shells"/>
+                    <Image assetId="0:8408" x="1700" y="1305" originY="1" scaleX="1.1" scaleY="1.1" name="C_Bush"/>
+                    <Image assetId="0:8405" x="1960" y="1312" originY="1" scaleX="1.9" scaleY="1.9" name="C_Palm02" id="0:8635"/>
+                    <Image assetId="0:8409" x="2260" y="1300" originY="1" name="C_FlowerBush" id="0:8615"/>
+                    <Image assetId="0:8412" x="2600" y="1302" originY="1" name="D_Rock"/>
+                    <Image assetId="0:8417" x="2900" y="1300" originY="1" scaleX="0.9" scaleY="0.9" name="D_Driftwood"/>
+                    <Image assetId="0:8413" x="3130" y="1298" originY="1" scaleX="0.6" scaleY="0.6" name="D_Shells"/>
+                </Node>
+            </Node>
+        </Node>
+
+        <!-- L2 background palms, softened (W 2160) -->
+        <Node name="L2_BackPalms" id="0:8020">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8954"/>
+            <Node opacity="0.85" name="L2_Auto" id="0:8021">
+                <Node x="0" name="Copy0">
+                    <Image assetId="0:8406" x="250" y="1232" originY="1" name="PalmSmall"/>
+                    <Image assetId="0:8405" x="700" y="1234" originY="1" scaleX="0.7" scaleY="0.7" name="Palm02"/>
+                    <Image assetId="0:8404" x="1300" y="1232" originY="1" scaleX="0.65" scaleY="0.65" name="Palm01"/>
+                    <Image assetId="0:8411" x="1600" y="1238" originY="1" scaleX="0.7" scaleY="0.7" name="Grass"/>
+                    <Image assetId="0:8406" x="1900" y="1230" originY="1" scaleX="0.8" scaleY="0.8" name="PalmSmallB"/>
+                </Node>
+                <Node x="2160" name="Copy1">
+                    <Image assetId="0:8406" x="250" y="1232" originY="1" name="PalmSmall"/>
+                    <Image assetId="0:8405" x="700" y="1234" originY="1" scaleX="0.7" scaleY="0.7" name="Palm02"/>
+                    <Image assetId="0:8404" x="1300" y="1232" originY="1" scaleX="0.65" scaleY="0.65" name="Palm01"/>
+                    <Image assetId="0:8411" x="1600" y="1238" originY="1" scaleX="0.7" scaleY="0.7" name="Grass"/>
+                    <Image assetId="0:8406" x="1900" y="1230" originY="1" scaleX="0.8" scaleY="0.8" name="PalmSmallB"/>
+                </Node>
+                <Node x="4320" name="Copy2">
+                    <Image assetId="0:8406" x="250" y="1232" originY="1" name="PalmSmall"/>
+                    <Image assetId="0:8405" x="700" y="1234" originY="1" scaleX="0.7" scaleY="0.7" name="Palm02"/>
+                    <Image assetId="0:8404" x="1300" y="1232" originY="1" scaleX="0.65" scaleY="0.65" name="Palm01"/>
+                    <Image assetId="0:8411" x="1600" y="1238" originY="1" scaleX="0.7" scaleY="0.7" name="Grass"/>
+                    <Image assetId="0:8406" x="1900" y="1230" originY="1" scaleX="0.8" scaleY="0.8" name="PalmSmallB"/>
+                </Node>
+            </Node>
+        </Node>
+
+        <!-- sand base: the sand strip's feathered top fades into sand, not into the sea -->
+        <Shape x="540" y="1560" name="SandBase">
+            <Rectangle width="1080" height="760" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FFDB9D6F" name="Color"/></Fill>
+        </Shape>
+
+        <!-- L1 ocean horizon with islands (W 1874) -->
+        <Node name="L1_Ocean" id="0:8012">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8952"/>
+            <Node name="L1_Auto" id="0:8013">
+                <!-- shoreline foam, scrolls with the ocean band; Beach_Ocean_Waves moves it in and out -->
+                <Node x="0" y="1222" name="Shore" id="0:8650">
+                    <Shape x="2811" y="-10" opacity="0.6" name="FoamB" id="0:8651"><Rectangle width="5622" height="6" cornerRadiusTL="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="CCFFFFFF" name="C"/></Fill></Shape>
+                    <Shape x="2811" y="0" name="FoamA" id="0:8652"><Rectangle width="5622" height="9" cornerRadiusTL="4.5" name="Path"/><Fill name="Fill"><SolidColor colorValue="B3FFFFFF" name="C"/></Fill></Shape>
+                    <Shape x="2811" y="4" name="Wet"><Rectangle width="5622" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="40BFE6F0" name="C"/></Fill></Shape>
+                </Node>
+                <Image assetId="0:8401" x="0" y="930" originX="0" originY="0" scaleX="2.201" scaleY="2.201" name="Ocean0"/>
+                <Image assetId="0:8401" x="1874" y="930" originX="0" originY="0" scaleX="2.201" scaleY="2.201" name="Ocean1"/>
+                <Image assetId="0:8401" x="3748" y="930" originX="0" originY="0" scaleX="2.201" scaleY="2.201" name="Ocean2"/>
+            </Node>
+        </Node>
+
+        <!-- L0 sky clouds (W 768) over the sky gradient -->
+        <Node name="L0_Sky" id="0:8010">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8950"/>
+            <Node name="L0_Auto" id="0:8011">
+                <Image assetId="0:8400" x="0" y="560" originX="0" originY="0" scaleX="3.004" scaleY="3.004" name="Sky0"/>
+                <Image assetId="0:8400" x="768" y="560" originX="0" originY="0" scaleX="3.004" scaleY="3.004" name="Sky1"/>
+                <Image assetId="0:8400" x="1536" y="560" originX="0" originY="0" scaleX="3.004" scaleY="3.004" name="Sky2"/>
+            </Node>
+        </Node>
+        <Shape x="540" y="600" name="SkyGradient">
+            <Rectangle width="1080" height="1200" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="-600" endX="0" endY="600" name="Gradient">
+                    <GradientStop colorValue="FF8CC4F5" position="0"/>
+                    <GradientStop colorValue="FFA7D3F8" position="0.4"/>
+                    <GradientStop colorValue="FFE7E4E6" position="0.82"/>
+                    <GradientStop colorValue="FFFDE8CD" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+
+        <LinearAnimation loopValue="loop" fps="60" duration="9697" name="Scroll_Sky" id="0:8100">
+            <KeyedObject objectId="0:8011"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="9697" value="-768"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="7887" name="Scroll_Ocean" id="0:8101">
+            <KeyedObject objectId="0:8013"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="7887" value="-1874"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="4545" name="Scroll_BackPalms" id="0:8102">
+            <KeyedObject objectId="0:8021"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="4545" value="-2160"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="3409" name="Scroll_Midground" id="0:8103">
+            <KeyedObject objectId="0:8031"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="3409" value="-3240"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="557" name="Scroll_Ground" id="0:8104">
+            <KeyedObject objectId="0:8041"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="557" value="-882"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="2352" name="Scroll_Plane" id="0:8105">
+            <KeyedObject objectId="0:8051"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="2352" value="-3726"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="1" name="Hold" id="0:8106"/>
+        <!-- ambient: flowering bushes sway; the ocean band breathes very slightly (gentle swell) -->
+        <LinearAnimation loopValue="loop" fps="60" duration="240" name="Ambient_Sway" id="0:8107">
+            <KeyedObject objectId="0:8610"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="-0.014"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8612"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="-0.014"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8614"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="-0.014"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8611"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.016" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="0.016"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8613"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.016" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="0.016"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8615"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.016" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="240" value="0.016"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8013"><KeyedProperty property="y">
+                <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="120" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="240" value="0"/>
+            </KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- Beach_Palm_Sway (360 = 6 s): palms and dune grass sway from the base, each out of step -->
+        <LinearAnimation loopValue="loop" fps="60" duration="360" name="Beach_Palm_Sway" id="0:8108">
+            <KeyedObject objectId="0:8630"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="-0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8633"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8631"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="-0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8634"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8632"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="-0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8635"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8640"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.025" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.025" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="0.025"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8641"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.025" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="0.025" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="-0.025"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8642"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.025" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="180" value="-0.025" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="360" value="0.025"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <!-- Beach_Ocean_Waves (300 = 5 s): foam slides up the sand and back, the far line fades in and out -->
+        <LinearAnimation loopValue="loop" fps="60" duration="300" name="Beach_Ocean_Waves" id="0:8109">
+            <KeyedObject objectId="0:8650"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="1222" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="1232" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="300" value="1222"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8651"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0.2" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="120" value="0.8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="300" value="0.2"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble frame="0" value="-6" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="150" value="-14" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="300" value="-6"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8652"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="170" value="0.55" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="300" value="0.9"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Environment" id="0:8003">
+            <StateMachineLayer name="Sky" id="0:8200">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8201"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8106" id="0:8201"><StateTransition stateToId="0:8202"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8100" id="0:8202"><StateTransition stateToId="0:8201"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Ocean" id="0:8210">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8211"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8106" id="0:8211"><StateTransition stateToId="0:8212"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8101" id="0:8212"><StateTransition stateToId="0:8211"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="BackPalms" id="0:8220">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8221"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8106" id="0:8221"><StateTransition stateToId="0:8222"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8102" id="0:8222"><StateTransition stateToId="0:8221"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Midground" id="0:8230">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8231"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8106" id="0:8231"><StateTransition stateToId="0:8232"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8103" id="0:8232"><StateTransition stateToId="0:8231"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Ground" id="0:8240">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8241"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8106" id="0:8241"><StateTransition stateToId="0:8242"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8104" id="0:8242"><StateTransition stateToId="0:8241"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Plane" id="0:8250">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8251"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8106" id="0:8251"><StateTransition stateToId="0:8252"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8105" id="0:8252"><StateTransition stateToId="0:8251"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Ambient" id="0:8260">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8261"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8107" id="0:8261"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Palms" id="0:8270">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8271"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8108" id="0:8271"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Waves" id="0:8272">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8273"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8109" id="0:8273"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================== BEACH FRONT ============================== -->
+    <!-- L6 (W 5400, 1.2): tropical foliage over the legs, a near palm, a big rock, dune grass, a leafy bush. -->
+    <Artboard isComponent="true" x="1200" y="4200" defaultStateMachineId="0:8503" styleId="0:8501" viewModelId="0:8900" width="1080" height="1920" name="BeachFront" id="0:8500">
+        <LayoutComponentStyle name="Artboard Style" id="0:8501"/>
+        <Node name="L6_Front" id="0:8510">
+            <DataBindContext sourcePathIds="0:8900-0:8901" propertyKey="13" converterId="0:8958"/>
+            <Node name="L6_Auto" id="0:8511">
+                <Node x="0" name="Copy0">
+                    <Image assetId="0:8419" x="900" y="1762" originY="1" scaleX="2" scaleY="2" name="Foliage" id="0:8620"/>
+                    <Image assetId="0:8405" x="2600" y="1990" originY="1" scaleX="2.8" scaleY="2.8" name="NearPalm"/>
+                    <Image assetId="0:8412" x="3700" y="1732" originY="1" scaleX="1.7" scaleY="1.7" name="Rock"/>
+                    <Image assetId="0:8410" x="4400" y="1772" originY="1" scaleX="2" scaleY="2" name="DuneGrass" id="0:8621"/>
+                    <Image assetId="0:8408" x="5100" y="1772" originY="1" scaleX="1.6" scaleY="1.6" name="Bush"/>
+                </Node>
+                <Node x="5400" name="Copy1">
+                    <Image assetId="0:8419" x="900" y="1762" originY="1" scaleX="2" scaleY="2" name="Foliage" id="0:8622"/>
+                    <Image assetId="0:8405" x="2600" y="1990" originY="1" scaleX="2.8" scaleY="2.8" name="NearPalm"/>
+                    <Image assetId="0:8412" x="3700" y="1732" originY="1" scaleX="1.7" scaleY="1.7" name="Rock"/>
+                    <Image assetId="0:8410" x="4400" y="1772" originY="1" scaleX="2" scaleY="2" name="DuneGrass" id="0:8623"/>
+                    <Image assetId="0:8408" x="5100" y="1772" originY="1" scaleX="1.6" scaleY="1.6" name="Bush"/>
+                </Node>
+                <Node x="10800" name="Copy2">
+                    <Image assetId="0:8419" x="900" y="1762" originY="1" scaleX="2" scaleY="2" name="Foliage" id="0:8624"/>
+                    <Image assetId="0:8405" x="2600" y="1990" originY="1" scaleX="2.8" scaleY="2.8" name="NearPalm"/>
+                    <Image assetId="0:8412" x="3700" y="1732" originY="1" scaleX="1.7" scaleY="1.7" name="Rock"/>
+                    <Image assetId="0:8410" x="4400" y="1772" originY="1" scaleX="2" scaleY="2" name="DuneGrass" id="0:8625"/>
+                    <Image assetId="0:8408" x="5100" y="1772" originY="1" scaleX="1.6" scaleY="1.6" name="Bush"/>
+                </Node>
+            </Node>
+        </Node>
+        <LinearAnimation loopValue="loop" fps="60" duration="2841" name="Scroll_Front" id="0:8520">
+            <KeyedObject objectId="0:8511"><KeyedProperty property="x"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="2841" value="-5400"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="1" name="Hold" id="0:8521"/>
+        <LinearAnimation loopValue="loop" fps="60" duration="270" name="Ambient_Sway" id="0:8522">
+            <KeyedObject objectId="0:8620"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="135" value="0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="270" value="-0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8622"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="135" value="0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="270" value="-0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8624"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-0.012" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="135" value="0.014" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="270" value="-0.012"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8621"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="135" value="-0.018" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="270" value="0.02"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8623"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="135" value="-0.018" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="270" value="0.02"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:8625"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.02" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="135" value="-0.018" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="270" value="0.02"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <StateMachine name="Environment" id="0:8503">
+            <StateMachineLayer name="Front" id="0:8530">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8531"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8521" id="0:8531"><StateTransition stateToId="0:8532"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnimationState x="400" y="0" animationId="0:8520" id="0:8532"><StateTransition stateToId="0:8531"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:8900-0:8902" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition></StateTransition></AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Ambient" id="0:8540">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:8541"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:8522" id="0:8541"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <DataConverterRangeMapper minInput="0" maxInput="15360" minOutput="0" maxOutput="-768" modulo="true" name="Sky x" id="0:8950"/>
+    <DataConverterRangeMapper minInput="0" maxInput="12493.333" minOutput="0" maxOutput="-1874" modulo="true" name="Ocean x" id="0:8952"/>
+    <DataConverterRangeMapper minInput="0" maxInput="7200" minOutput="0" maxOutput="-2160" modulo="true" name="BackPalms x" id="0:8954"/>
+    <DataConverterRangeMapper minInput="0" maxInput="5400" minOutput="0" maxOutput="-3240" modulo="true" name="Midground x" id="0:8955"/>
+    <DataConverterRangeMapper minInput="0" maxInput="882" minOutput="0" maxOutput="-882" modulo="true" name="Ground x" id="0:8956"/>
+    <DataConverterRangeMapper minInput="0" maxInput="3726" minOutput="0" maxOutput="-3726" modulo="true" name="Plane x" id="0:8957"/>
+    <DataConverterRangeMapper minInput="0" maxInput="4500" minOutput="0" maxOutput="-5400" modulo="true" name="Front x" id="0:8958"/>
+
+    <ComponentAsset artboardId="0:8000" name="BeachBack"/>
+    <ComponentAsset artboardId="0:8500" name="BeachFront"/>
+    <ImageAsset file="assets/beach/background/beach_sky_tile.png" name="beach_sky_tile" id="0:8400"/>
+    <ImageAsset file="assets/beach/background/beach_ocean_tile.jpg" name="beach_ocean_tile" id="0:8401"/>
+    <ImageAsset file="assets/beach/ground/beach_ground_tile.png" name="beach_ground_tile" id="0:8402"/>
+    <ImageAsset file="assets/beach/midground/beach_palm_01.png" name="beach_palm_01" id="0:8404"/>
+    <ImageAsset file="assets/beach/midground/beach_palm_02.png" name="beach_palm_02" id="0:8405"/>
+    <ImageAsset file="assets/beach/background/beach_palm_small_03.png" name="beach_palm_small_03" id="0:8406"/>
+    <ImageAsset file="assets/beach/midground/beach_bush_01.png" name="beach_bush_01" id="0:8408"/>
+    <ImageAsset file="assets/beach/midground/beach_flower_bush_02.png" name="beach_flower_bush_02" id="0:8409"/>
+    <ImageAsset file="assets/beach/midground/beach_dune_grass_01.png" name="beach_dune_grass_01" id="0:8410"/>
+    <ImageAsset file="assets/beach/midground/beach_dune_grass_02.png" name="beach_dune_grass_02" id="0:8411"/>
+    <ImageAsset file="assets/beach/midground/beach_rock_large.png" name="beach_rock_large" id="0:8412"/>
+    <ImageAsset file="assets/beach/midground/beach_shells_01.png" name="beach_shells_01" id="0:8413"/>
+    <ImageAsset file="assets/beach/midground/beach_shell_snail.png" name="beach_shell_snail" id="0:8414"/>
+    <ImageAsset file="assets/beach/midground/beach_shells_02.png" name="beach_shells_02" id="0:8415"/>
+    <ImageAsset file="assets/beach/midground/beach_shell_scallop.png" name="beach_shell_scallop" id="0:8416"/>
+    <ImageAsset file="assets/beach/midground/beach_driftwood_large.png" name="beach_driftwood_large" id="0:8417"/>
+    <ImageAsset file="assets/beach/midground/beach_driftwood_small.png" name="beach_driftwood_small" id="0:8418"/>
+    <ImageAsset file="assets/beach/foreground/beach_tropical_foliage.png" name="beach_tropical_foliage" id="0:8419"/>
+
+    <ViewModel defaultInstanceId="0:8903" name="Exploration" id="0:8900">
+        <ViewModelPropertyNumber name="distance" id="0:8901"/>
+        <ViewModelPropertyBoolean name="autoScroll" id="0:8902"/>
+        <ViewModelInstance exports="true" name="Default" id="0:8903">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:8901"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:8902"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
