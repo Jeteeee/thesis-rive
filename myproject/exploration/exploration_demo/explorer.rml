@@ -62,6 +62,121 @@
                                             <Node x="0" y="-208" opacity="0" name="S_MouthOpen" id="0:1623"><Image assetId="0:1114" originY="0" scaleX="1.05" scaleY="1.05" name="S_LaughImage"/></Node>
                                             <Image assetId="0:1122" x="0" y="-342" scaleX="1.61" scaleY="1.61" name="S_FaceMask"/>
                                         </Node>
+                                        <!-- COSMETIC hat slot (hatId), side view (faces +x; SideFlip mirrors it) -->
+                                        <Node name="S_Hat" id="0:2200">
+                                            <Node opacity="0" name="S_Hat_JungleRanger" id="0:2202">
+                                                <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1542"/>
+                                                <Shape name="BadgeLeaf"><Ellipse x="150" y="-500" width="20" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7FA046" name="Color"/></Fill></Shape>
+                                                <Shape name="Badge"><Ellipse x="150" y="-500" width="56" height="68" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCFAA6A" name="Color"/></Fill></Shape>
+                                                <Shape name="Band"><Rectangle x="20" y="-500" width="468" height="54" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6B4128" name="Color"/></Fill></Shape>
+                                                <Shape name="Button"><Ellipse x="20" y="-698" width="54" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCFAA6A" name="Color"/></Fill></Shape>
+                                                <Shape name="Shine"><Ellipse x="110" y="-606" rotation="-0.45" width="56" height="118" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFEDD4A0" name="Color"/></Fill></Shape>
+                                                <Shape name="Crown">
+                                                    <PointsPath isClosed="true" name="Path">
+                                                        <StraightVertex x="-214" y="-470"/>
+                                                        <CubicMirroredVertex x="-186" y="-612" rotation="-1.25" distance="60"/>
+                                                        <CubicMirroredVertex x="20" y="-700" rotation="0" distance="140"/>
+                                                        <CubicMirroredVertex x="226" y="-612" rotation="1.25" distance="60"/>
+                                                        <StraightVertex x="254" y="-470"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FFE2C287" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="BrimTop"><Ellipse x="50" y="-470" width="760" height="70" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE2C287" name="Color"/></Fill></Shape>
+                                                <Shape name="BrimUnder"><Ellipse x="50" y="-456" width="784" height="88" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC69E5E" name="Color"/></Fill></Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Hat_WildGuardian" id="0:2203">
+                                                <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1543"/>
+                                                <Node x="60" y="-500" scaleX="1.15" scaleY="1.15" name="FlowerA">
+                                                    <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                                    <Shape name="Petals">
+                                                        <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                        <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                        <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                        <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                        <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                        <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                                    </Shape>
+                                                </Node>
+                                                <Node x="220" y="-482" scaleX="0.9" scaleY="0.9" name="FlowerB">
+                                                    <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                                    <Shape name="Petals">
+                                                        <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                        <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                        <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                        <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                        <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                        <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                                    </Shape>
+                                                </Node>
+                                                <Shape name="BandLeaves">
+                                                    <Ellipse x="-242" y="-462" rotation="-1.3" width="56" height="112" name="L1"/>
+                                                    <Ellipse x="-60" y="-458" rotation="-1.45" width="50" height="100" name="L2"/>
+                                                    <Ellipse x="140" y="-458" rotation="1.45" width="50" height="100" name="L3"/>
+                                                    <Ellipse x="282" y="-462" rotation="1.3" width="56" height="112" name="L4"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF86BA52" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Band"><Rectangle x="20" y="-468" width="570" height="54" cornerRadiusTL="27" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4A6E2C" name="Color"/></Fill></Shape>
+                                                <Shape name="FrontLeaves">
+                                                    <Ellipse x="-176" y="-512" rotation="-0.75" width="78" height="156" name="L1"/>
+                                                    <Ellipse x="-78" y="-540" rotation="-0.35" width="78" height="156" name="L2"/>
+                                                    <Ellipse x="20" y="-552" width="78" height="160" name="L3"/>
+                                                    <Ellipse x="118" y="-540" rotation="0.35" width="78" height="156" name="L4"/>
+                                                    <Ellipse x="216" y="-512" rotation="0.75" width="78" height="156" name="L5"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="BackLeaves">
+                                                    <Ellipse x="-220" y="-528" rotation="-0.95" width="84" height="176" name="L1"/>
+                                                    <Ellipse x="-126" y="-574" rotation="-0.55" width="84" height="176" name="L2"/>
+                                                    <Ellipse x="-30" y="-598" rotation="-0.18" width="84" height="180" name="L3"/>
+                                                    <Ellipse x="70" y="-598" rotation="0.18" width="84" height="180" name="L4"/>
+                                                    <Ellipse x="166" y="-574" rotation="0.55" width="84" height="176" name="L5"/>
+                                                    <Ellipse x="260" y="-528" rotation="0.95" width="84" height="176" name="L6"/>
+                                                    <Ellipse x="30" y="-596" width="340" height="236" name="Mound"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF3F7A30" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Hat_LeafScout" id="0:2201">
+                                                <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1541"/>
+                                                <Shape x="10" y="-712" name="Sprout">
+                                                    <Ellipse x="-44" y="-38" rotation="-0.55" width="104" height="50" name="LeafL"/>
+                                                    <Ellipse x="42" y="-50" rotation="0.65" width="110" height="52" name="LeafR"/>
+                                                    <Rectangle x="0" y="-14" width="18" height="52" cornerRadiusTL="9" name="Stem"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF9BC75A" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Visor">
+                                                    <PointsPath isClosed="true" name="Path">
+                                                        <StraightVertex x="150" y="-482"/>
+                                                        <StraightVertex x="400" y="-446" radius="34"/>
+                                                        <StraightVertex x="396" y="-420" radius="16"/>
+                                                        <StraightVertex x="150" y="-426"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF4E7A2E" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Band">
+                                                    <Rectangle x="20" y="-458" width="568" height="52" cornerRadiusTL="26" name="Path"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Seams">
+                                                    <Ellipse x="60" y="-585" rotation="-0.25" width="14" height="240" name="Seam"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="LeafPanels">
+                                                    <Ellipse x="160" y="-570" rotation="-0.55" width="84" height="170" name="Front"/>
+                                                    <Ellipse x="-60" y="-590" rotation="0.3" width="84" height="176" name="Back"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF82AD48" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Dome">
+                                                    <PointsPath isClosed="true" name="Path">
+                                                        <StraightVertex x="-264" y="-450"/>
+                                                        <CubicMirroredVertex x="-230" y="-610" rotation="-1.15" distance="70"/>
+                                                        <CubicMirroredVertex x="20" y="-712" rotation="0" distance="170"/>
+                                                        <CubicMirroredVertex x="270" y="-610" rotation="1.15" distance="70"/>
+                                                        <StraightVertex x="304" y="-450"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                        </Node>
                                         <Image assetId="0:1101" x="22" y="-342" scaleX="1.6" scaleY="1.61" name="S_HeadImage" id="0:1624"/>
                                         <Node x="226" y="-350" name="S_Ear_Near" id="0:1625">
                                             <Image assetId="0:1103" x="64.5" y="-86" scaleX="1.27" scaleY="1.27" name="S_EarImage_Near"/>
@@ -75,6 +190,37 @@
                                     <Node x="22" y="-515" name="S_Arm_Near" id="0:1630">
                                         <Node x="0" y="190" name="S_Paw_Near" id="0:1631">
                                             <Image assetId="0:1121" rotation="3.14" scaleX="0.95" scaleY="0.95" name="S_PawImage_Near"/>
+                                        </Node>
+                                        <!-- COSMETIC sleeve slot (clothesId), side near arm -->
+                                        <Node name="S_Sleeve_Near" id="0:2230">
+                                            <Node opacity="0" name="S_Sleeve_Near_JungleRanger" id="0:2232">
+                                                <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                                <Shape name="Cuff"><Rectangle x="0" y="-24" width="126" height="28" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD2B67E" name="Color"/></Fill></Shape>
+                                                <Shape name="Sleeve"><Rectangle x="0" y="-80" width="122" height="116" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE7CF98" name="Color"/></Fill></Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Sleeve_Near_WildGuardian" id="0:2233">
+                                                <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                                <Shape name="Leaf">
+                                                    <PointsPath isClosed="true" name="Path">
+                                                        <StraightVertex x="0" y="-150" radius="20"/>
+                                                        <StraightVertex x="72" y="-76" radius="56"/>
+                                                        <StraightVertex x="0" y="8" radius="8"/>
+                                                        <StraightVertex x="-72" y="-76" radius="56"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Under"><Rectangle x="0" y="-84" width="120" height="110" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3B6A2C" name="Color"/></Fill></Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Sleeve_Near_LeafScout" id="0:2231">
+                                                <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                                <Shape name="Print"><Ellipse x="10" y="-80" rotation="0.5" width="38" height="78" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill></Shape>
+                                                <Shape name="Sleeve">
+                                                    <Rectangle x="0" y="-76" width="122" height="120" cornerRadiusTL="56" name="Cap"/>
+                                                    <Ellipse x="-30" y="-20" width="64" height="46" name="Hem1"/>
+                                                    <Ellipse x="30" y="-20" width="64" height="46" name="Hem2"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
                                         </Node>
                                         <Shape name="S_ArmShape_Near">
                                             <Rectangle width="96" height="300" originX="0.5" originY="0.4" cornerRadiusTL="48" name="Path"/>
@@ -92,6 +238,203 @@
                                         <Shape x="0" y="22" name="Bag"><Ellipse width="226" height="184" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC98843" name="Color"/></Fill></Shape>
                                     </Node>
 
+                                    <!-- COSMETIC clothes torso slot (clothesId), side view: below the near arm and pouch,
+                                         above the chest tuft and body. Chest faces +x. -->
+                                    <Node name="S_Clothes" id="0:2210">
+                                        <Node opacity="0" name="S_Clothes_JungleRanger" id="0:2212">
+                                            <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                            <Shape name="ScarfKnot"><Ellipse x="112" y="-578" width="70" height="56" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC9652E" name="Color"/></Fill></Shape>
+                                            <Shape name="Scarf">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="40" y="-606" radius="16"/>
+                                                    <StraightVertex x="168" y="-606" radius="16"/>
+                                                    <StraightVertex x="150" y="-478" radius="22"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FFE0793A" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Flap"><Rectangle x="60" y="-420" width="96" height="26" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4F5A2A" name="Color"/></Fill></Shape>
+                                            <Shape name="Pocket"><Rectangle x="60" y="-382" width="88" height="88" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5D6931" name="Color"/></Fill></Shape>
+                                            <Shape name="Vest">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-140" y="-618"/>
+                                                    <StraightVertex x="86" y="-618"/>
+                                                    <StraightVertex x="118" y="-470" radius="30"/>
+                                                    <StraightVertex x="112" y="-268" radius="16"/>
+                                                    <StraightVertex x="-206" y="-268" radius="16"/>
+                                                    <StraightVertex x="-202" y="-322" radius="60"/>
+                                                    <StraightVertex x="-174" y="-420" radius="80"/>
+                                                    <StraightVertex x="-168" y="-520" radius="60"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF6E7B3A" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Shirt">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-140" y="-618"/>
+                                                    <StraightVertex x="140" y="-618"/>
+                                                    <StraightVertex x="168" y="-520" radius="60"/>
+                                                    <StraightVertex x="174" y="-420" radius="80"/>
+                                                    <StraightVertex x="200" y="-322" radius="60"/>
+                                                    <StraightVertex x="204" y="-262" radius="16"/>
+                                                    <StraightVertex x="-204" y="-262" radius="16"/>
+                                                    <StraightVertex x="-200" y="-322" radius="60"/>
+                                                    <StraightVertex x="-174" y="-420" radius="80"/>
+                                                    <StraightVertex x="-168" y="-520" radius="60"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FFE7CF98" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_Clothes_WildGuardian" id="0:2213">
+                                            <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                            <Node x="118" y="-556" scaleX="0.7" scaleY="0.7" name="ClaspFlower">
+                                                <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                                <Shape name="Petals">
+                                                    <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                    <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                    <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                    <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                    <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                            <Shape name="Clasp"><Ellipse x="118" y="-556" width="90" height="90" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9A441" name="Color"/></Fill></Shape>
+                                            <Shape name="ClaspRim"><Ellipse x="118" y="-556" width="108" height="108" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFAE7A2C" name="Color"/></Fill></Shape>
+                                            <Shape name="CapeLight">
+                                                <Ellipse x="60" y="-470" rotation="-0.3" width="82" height="180" name="L1"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF86BA52" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="CapeMid">
+                                                <Ellipse x="-60" y="-470" rotation="0.3" width="100" height="220" name="L1"/>
+                                                <Ellipse x="-150" y="-380" rotation="0.3" width="96" height="200" name="L2"/>
+                                                <Ellipse x="140" y="-380" rotation="-0.3" width="90" height="190" name="L3"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="HemLeaves">
+                                                <Ellipse x="-160" y="-262" rotation="0.3" width="76" height="146" name="H1"/>
+                                                <Ellipse x="-80" y="-248" rotation="0.15" width="76" height="152" name="H2"/>
+                                                <Ellipse x="0" y="-244" width="76" height="156" name="H3"/>
+                                                <Ellipse x="80" y="-248" rotation="-0.15" width="76" height="152" name="H4"/>
+                                                <Ellipse x="160" y="-262" rotation="-0.3" width="76" height="146" name="H5"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF4C8634" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Tunic">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-144" y="-618"/>
+                                                    <StraightVertex x="144" y="-618"/>
+                                                    <StraightVertex x="172" y="-520" radius="60"/>
+                                                    <StraightVertex x="178" y="-420" radius="80"/>
+                                                    <StraightVertex x="206" y="-322" radius="60"/>
+                                                    <StraightVertex x="212" y="-262"/>
+                                                    <StraightVertex x="-212" y="-262"/>
+                                                    <StraightVertex x="-206" y="-322" radius="60"/>
+                                                    <StraightVertex x="-178" y="-420" radius="80"/>
+                                                    <StraightVertex x="-172" y="-520" radius="60"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF3B6A2C" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_Clothes_LeafScout" id="0:2211">
+                                            <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                            <Shape name="ScarfKnot">
+                                                <Ellipse x="112" y="-578" width="70" height="56" name="Path"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFD9B436" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Scarf">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="40" y="-606" radius="16"/>
+                                                    <StraightVertex x="168" y="-606" radius="16"/>
+                                                    <StraightVertex x="150" y="-468" radius="22"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FFE8C94C" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Buckle">
+                                                <Rectangle x="168" y="-300" width="36" height="48" cornerRadiusTL="8" name="Path"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFE8C94C" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Belt">
+                                                <Rectangle x="0" y="-300" width="396" height="34" cornerRadiusTL="14" name="Path"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF7A4A2C" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="LeafPrint">
+                                                <Ellipse x="-80" y="-460" rotation="0.6" width="52" height="108" name="L1"/>
+                                                <Ellipse x="90" y="-410" rotation="-0.6" width="52" height="108" name="L2"/>
+                                                <Ellipse x="-110" y="-370" rotation="-0.4" width="48" height="96" name="L3"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Tunic">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-140" y="-618"/>
+                                                    <StraightVertex x="140" y="-618"/>
+                                                    <StraightVertex x="168" y="-520" radius="60"/>
+                                                    <StraightVertex x="174" y="-420" radius="80"/>
+                                                    <StraightVertex x="202" y="-322" radius="60"/>
+                                                    <StraightVertex x="208" y="-262"/>
+                                                    <StraightVertex x="-208" y="-262"/>
+                                                    <StraightVertex x="-202" y="-322" radius="60"/>
+                                                    <StraightVertex x="-174" y="-420" radius="80"/>
+                                                    <StraightVertex x="-168" y="-520" radius="60"/>
+                                                </PointsPath>
+                                                <Ellipse x="-160" y="-262" rotation="0.3" width="96" height="70" name="Hem1"/>
+                                                <Ellipse x="-80" y="-256" rotation="0.1" width="100" height="74" name="Hem2"/>
+                                                <Ellipse x="0" y="-252" width="102" height="76" name="Hem3"/>
+                                                <Ellipse x="80" y="-256" rotation="-0.1" width="100" height="74" name="Hem4"/>
+                                                <Ellipse x="160" y="-262" rotation="-0.3" width="96" height="70" name="Hem5"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
+                                    <!-- COSMETIC pants waist slot (pantsId), side view -->
+                                    <Node name="S_PantsWaist" id="0:2220">
+                                        <Node opacity="0" name="S_PantsWaist_JungleRanger" id="0:2222">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                            <Shape name="Buckle"><Rectangle x="186" y="-298" width="30" height="44" cornerRadiusTL="6" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC9A35A" name="Color"/></Fill></Shape>
+                                            <Shape name="Belt"><Rectangle x="0" y="-298" width="408" height="36" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                            <Shape name="Waist">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-202" y="-312"/>
+                                                    <StraightVertex x="202" y="-312"/>
+                                                    <StraightVertex x="206" y="-240" radius="50"/>
+                                                    <StraightVertex x="164" y="-176" radius="56"/>
+                                                    <StraightVertex x="-164" y="-176" radius="56"/>
+                                                    <StraightVertex x="-206" y="-240" radius="50"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF7F8F47" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_PantsWaist_WildGuardian" id="0:2223">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                            <Shape name="Buckle"><Rectangle x="186" y="-298" width="30" height="42" cornerRadiusTL="6" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB98F4A" name="Color"/></Fill></Shape>
+                                            <Shape name="Belt"><Rectangle x="0" y="-298" width="408" height="34" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                            <Shape name="Waist">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-202" y="-312"/>
+                                                    <StraightVertex x="202" y="-312"/>
+                                                    <StraightVertex x="206" y="-240" radius="50"/>
+                                                    <StraightVertex x="164" y="-176" radius="56"/>
+                                                    <StraightVertex x="-164" y="-176" radius="56"/>
+                                                    <StraightVertex x="-206" y="-240" radius="50"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF3E5A2C" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_PantsWaist_LeafScout" id="0:2221">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                            <Shape name="Seam">
+                                                <Rectangle x="0" y="-300" width="404" height="18" cornerRadiusTL="9" name="Waistband"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFCDB07A" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Waist">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-202" y="-312"/>
+                                                    <StraightVertex x="202" y="-312"/>
+                                                    <StraightVertex x="206" y="-240" radius="50"/>
+                                                    <StraightVertex x="164" y="-176" radius="56"/>
+                                                    <StraightVertex x="-164" y="-176" radius="56"/>
+                                                    <StraightVertex x="-206" y="-240" radius="50"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FFE6CFA0" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
                                     <Image assetId="0:1123" x="100" y="-485" scaleX="0.62" scaleY="1.12" name="S_ChestTuft" id="0:1633"/>
                                     <Image assetId="0:1116" x="0" y="-380" scaleX="1.08" scaleY="1.25" name="S_Body" id="0:1634"/>
                                     <Shape x="0" y="-600" name="S_Neck"><Ellipse width="250" height="160" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFBB4E30" name="Color"/></Fill></Shape>
@@ -100,6 +443,84 @@
                                 <!-- near leg (above the far limbs, below the body) -->
                                 <Node x="26" y="-230" name="S_Leg_Near" id="0:1650">
                                     <Node x="0" y="184" name="S_Foot_Near" id="0:1651">
+                                        <!-- COSMETIC boot slot (bootsId), side near foot. Toe faces +x; sole bottom y 51 = paw sole. -->
+                                        <Node name="S_Boot_Near" id="0:2270">
+                                            <Node opacity="0" name="S_Boot_Near_JungleRanger" id="0:2272">
+                                                <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1542"/>
+                                                <Shape name="Laces">
+                                                    <Rectangle x="50" y="-64" rotation="0.45" width="48" height="9" cornerRadiusTL="4" name="X1a"/>
+                                                    <Rectangle x="50" y="-64" rotation="-0.45" width="48" height="9" cornerRadiusTL="4" name="X1b"/>
+                                                    <Rectangle x="56" y="-34" rotation="0.45" width="48" height="9" cornerRadiusTL="4" name="X2a"/>
+                                                    <Rectangle x="56" y="-34" rotation="-0.45" width="48" height="9" cornerRadiusTL="4" name="X2b"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FFEAD7AE" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Tongue"><Rectangle x="52" y="-52" rotation="-0.15" width="50" height="86" cornerRadiusTL="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6E4027" name="Color"/></Fill></Shape>
+                                                <Shape name="Collar"><Rectangle x="-4" y="-94" width="148" height="34" cornerRadiusTL="15" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6E4027" name="Color"/></Fill></Shape>
+                                                <Shape name="Sole"><Rectangle x="26" y="42" width="214" height="20" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F2519" name="Color"/></Fill></Shape>
+                                                <Shape name="ToeCap"><Ellipse x="94" y="22" width="80" height="44" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7A4A2D" name="Color"/></Fill></Shape>
+                                                <Shape name="Upper">
+                                                    <Rectangle x="-4" y="-44" width="132" height="100" cornerRadiusTL="30" name="Shaft"/>
+                                                    <PointsPath isClosed="true" name="Foot">
+                                                        <StraightVertex x="-70" y="-34"/>
+                                                        <StraightVertex x="40" y="-34" radius="24"/>
+                                                        <StraightVertex x="128" y="6" radius="40"/>
+                                                        <StraightVertex x="130" y="44" radius="12"/>
+                                                        <StraightVertex x="-76" y="44" radius="12"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF8A5433" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Boot_Near_WildGuardian" id="0:2273">
+                                                <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1543"/>
+                                                <Node x="10" y="-96" scaleX="0.5" scaleY="0.5" name="Flower">
+                                                    <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                                    <Shape name="Petals">
+                                                        <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                        <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                        <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                        <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                        <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                        <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                                    </Shape>
+                                                </Node>
+                                                <Shape name="LeafCuff">
+                                                    <Ellipse x="-60" y="-96" rotation="-0.7" width="54" height="90" name="L1"/>
+                                                    <Ellipse x="-22" y="-108" rotation="-0.2" width="54" height="94" name="L2"/>
+                                                    <Ellipse x="16" y="-108" rotation="0.2" width="54" height="94" name="L3"/>
+                                                    <Ellipse x="52" y="-96" rotation="0.7" width="54" height="90" name="L4"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Band"><Rectangle x="-4" y="-88" width="148" height="34" cornerRadiusTL="15" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F7A30" name="Color"/></Fill></Shape>
+                                                <Shape name="Sole"><Rectangle x="26" y="42" width="212" height="18" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F2519" name="Color"/></Fill></Shape>
+                                                <Shape name="Upper">
+                                                    <Rectangle x="-4" y="-44" width="132" height="100" cornerRadiusTL="30" name="Shaft"/>
+                                                    <PointsPath isClosed="true" name="Foot">
+                                                        <StraightVertex x="-70" y="-34"/>
+                                                        <StraightVertex x="40" y="-34" radius="24"/>
+                                                        <StraightVertex x="128" y="6" radius="40"/>
+                                                        <StraightVertex x="130" y="44" radius="12"/>
+                                                        <StraightVertex x="-76" y="44" radius="12"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF7A4A2C" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Boot_Near_LeafScout" id="0:2271">
+                                                <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1541"/>
+                                                <Shape name="Cuff"><Rectangle x="-4" y="-94" width="150" height="38" cornerRadiusTL="17" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFA06A40" name="Color"/></Fill></Shape>
+                                                <Shape name="Sole"><Rectangle x="26" y="42" width="212" height="18" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4E2D1C" name="Color"/></Fill></Shape>
+                                                <Shape name="Upper">
+                                                    <Rectangle x="-4" y="-44" width="132" height="100" cornerRadiusTL="30" name="Shaft"/>
+                                                    <PointsPath isClosed="true" name="Foot">
+                                                        <StraightVertex x="-70" y="-34"/>
+                                                        <StraightVertex x="40" y="-34" radius="24"/>
+                                                        <StraightVertex x="128" y="6" radius="40"/>
+                                                        <StraightVertex x="130" y="44" radius="12"/>
+                                                        <StraightVertex x="-76" y="44" radius="12"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF7B4B2D" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                        </Node>
                                         <Shape name="S_FootShape_Near">
                                             <Ellipse x="96" y="12" width="52" height="46" name="Toe1"/>
                                             <Ellipse x="70" y="20" width="54" height="44" name="Toe2"/>
@@ -107,6 +528,64 @@
                                             <Ellipse x="24" y="8" width="196" height="86" name="Sole"/>
                                             <Fill name="Fill"><SolidColor colorValue="FF552A22" name="Color"/></Fill>
                                         </Shape>
+                                    </Node>
+                                    <!-- COSMETIC pants leg slot (pantsId), side near leg: below the boot, above the leg -->
+                                    <Node name="S_PantsLeg_Near" id="0:2250">
+                                        <Node opacity="0" name="S_PantsLeg_Near_JungleRanger" id="0:2252">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                            <Shape name="Flap"><Rectangle x="-6" y="42" width="62" height="20" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E6C33" name="Color"/></Fill></Shape>
+                                            <Shape name="Pocket"><Rectangle x="-6" y="76" width="56" height="70" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill></Shape>
+                                            <Shape name="Cuff"><Rectangle x="0" y="146" width="132" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill></Shape>
+                                            <Shape name="Leg">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-80" y="-30"/>
+                                                    <StraightVertex x="80" y="-30"/>
+                                                    <StraightVertex x="82" y="40" radius="56"/>
+                                                    <StraightVertex x="64" y="110" radius="40"/>
+                                                    <StraightVertex x="62" y="156" radius="10"/>
+                                                    <StraightVertex x="-62" y="156" radius="10"/>
+                                                    <StraightVertex x="-64" y="110" radius="40"/>
+                                                    <StraightVertex x="-82" y="40" radius="56"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF7F8F47" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_PantsLeg_Near_WildGuardian" id="0:2253">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                            <Shape name="KneeLeaf"><Ellipse x="20" y="86" rotation="-0.5" width="42" height="84" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill></Shape>
+                                            <Shape name="Cuff"><Rectangle x="0" y="146" width="132" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF34502A" name="Color"/></Fill></Shape>
+                                            <Shape name="Leg">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-80" y="-30"/>
+                                                    <StraightVertex x="80" y="-30"/>
+                                                    <StraightVertex x="82" y="40" radius="56"/>
+                                                    <StraightVertex x="64" y="110" radius="40"/>
+                                                    <StraightVertex x="62" y="156" radius="10"/>
+                                                    <StraightVertex x="-62" y="156" radius="10"/>
+                                                    <StraightVertex x="-64" y="110" radius="40"/>
+                                                    <StraightVertex x="-82" y="40" radius="56"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF3E5A2C" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_PantsLeg_Near_LeafScout" id="0:2251">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                            <Shape name="Patch"><Ellipse x="30" y="74" rotation="-0.6" width="40" height="80" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill></Shape>
+                                            <Shape name="Cuff"><Rectangle x="0" y="146" width="132" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCDB07A" name="Color"/></Fill></Shape>
+                                            <Shape name="Leg">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-80" y="-30"/>
+                                                    <StraightVertex x="80" y="-30"/>
+                                                    <StraightVertex x="82" y="40" radius="56"/>
+                                                    <StraightVertex x="64" y="110" radius="40"/>
+                                                    <StraightVertex x="62" y="156" radius="10"/>
+                                                    <StraightVertex x="-62" y="156" radius="10"/>
+                                                    <StraightVertex x="-64" y="110" radius="40"/>
+                                                    <StraightVertex x="-82" y="40" radius="56"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FFE6CFA0" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
                                     </Node>
                                     <Shape name="S_LegShape_Near">
                                         <PointsPath isClosed="true" name="Path">
@@ -130,6 +609,36 @@
                                     <Node x="0" y="185" name="S_Paw_Far" id="0:1661">
                                         <Image assetId="0:1120" rotation="3.14" scaleX="0.9" scaleY="0.9" name="S_PawImage_Far"/>
                                     </Node>
+                                    <!-- COSMETIC sleeve slot (clothesId), side far arm (a shade darker, like the far limbs) -->
+                                    <Node name="S_Sleeve_Far" id="0:2240">
+                                        <Node opacity="0" name="S_Sleeve_Far_JungleRanger" id="0:2242">
+                                            <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                            <Shape name="Cuff"><Rectangle x="0" y="-34" width="122" height="28" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB79C66" name="Color"/></Fill></Shape>
+                                            <Shape name="Sleeve"><Rectangle x="0" y="-90" width="118" height="116" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCCB27C" name="Color"/></Fill></Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_Sleeve_Far_WildGuardian" id="0:2243">
+                                            <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                            <Shape name="Leaf">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="0" y="-160" radius="20"/>
+                                                    <StraightVertex x="70" y="-86" radius="54"/>
+                                                    <StraightVertex x="0" y="-2" radius="8"/>
+                                                    <StraightVertex x="-70" y="-86" radius="54"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF4A8030" name="Color"/></Fill>
+                                            </Shape>
+                                            <Shape name="Under"><Rectangle x="0" y="-94" width="116" height="110" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF305624" name="Color"/></Fill></Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_Sleeve_Far_LeafScout" id="0:2241">
+                                            <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                            <Shape name="Sleeve">
+                                                <Rectangle x="0" y="-86" width="118" height="120" cornerRadiusTL="56" name="Cap"/>
+                                                <Ellipse x="-29" y="-30" width="62" height="46" name="Hem1"/>
+                                                <Ellipse x="29" y="-30" width="62" height="46" name="Hem2"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FF557D2F" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
                                     <Shape name="S_ArmShape_Far">
                                         <Rectangle width="92" height="300" originX="0.5" originY="0.4" cornerRadiusTL="46" name="Path"/>
                                         <Fill name="Fill"><SolidColor colorValue="FF46221B" name="Color"/></Fill>
@@ -137,6 +646,64 @@
                                 </Node>
                                 <Node x="-26" y="-230" name="S_Leg_Far" id="0:1670">
                                     <Node x="0" y="184" name="S_Foot_Far" id="0:1671">
+                                        <!-- COSMETIC boot slot (bootsId), side far foot (darker, like the far limbs) -->
+                                        <Node name="S_Boot_Far" id="0:2280">
+                                            <Node opacity="0" name="S_Boot_Far_JungleRanger" id="0:2282">
+                                                <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1542"/>
+                                                <Shape name="Collar"><Rectangle x="-4" y="-94" width="148" height="34" cornerRadiusTL="15" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF59331F" name="Color"/></Fill></Shape>
+                                                <Shape name="Sole"><Rectangle x="26" y="42" width="214" height="20" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF321D13" name="Color"/></Fill></Shape>
+                                                <Shape name="Upper">
+                                                    <Rectangle x="-4" y="-44" width="132" height="100" cornerRadiusTL="30" name="Shaft"/>
+                                                    <PointsPath isClosed="true" name="Foot">
+                                                        <StraightVertex x="-70" y="-34"/>
+                                                        <StraightVertex x="40" y="-34" radius="24"/>
+                                                        <StraightVertex x="128" y="6" radius="40"/>
+                                                        <StraightVertex x="130" y="44" radius="12"/>
+                                                        <StraightVertex x="-76" y="44" radius="12"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF70432A" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Boot_Far_WildGuardian" id="0:2283">
+                                                <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1543"/>
+                                                <Shape name="LeafCuff">
+                                                    <Ellipse x="-60" y="-96" rotation="-0.7" width="54" height="90" name="L1"/>
+                                                    <Ellipse x="-22" y="-108" rotation="-0.2" width="54" height="94" name="L2"/>
+                                                    <Ellipse x="16" y="-108" rotation="0.2" width="54" height="94" name="L3"/>
+                                                    <Ellipse x="52" y="-96" rotation="0.7" width="54" height="90" name="L4"/>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF4A8030" name="Color"/></Fill>
+                                                </Shape>
+                                                <Shape name="Band"><Rectangle x="-4" y="-88" width="148" height="34" cornerRadiusTL="15" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF305E26" name="Color"/></Fill></Shape>
+                                                <Shape name="Sole"><Rectangle x="26" y="42" width="212" height="18" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF321D13" name="Color"/></Fill></Shape>
+                                                <Shape name="Upper">
+                                                    <Rectangle x="-4" y="-44" width="132" height="100" cornerRadiusTL="30" name="Shaft"/>
+                                                    <PointsPath isClosed="true" name="Foot">
+                                                        <StraightVertex x="-70" y="-34"/>
+                                                        <StraightVertex x="40" y="-34" radius="24"/>
+                                                        <StraightVertex x="128" y="6" radius="40"/>
+                                                        <StraightVertex x="130" y="44" radius="12"/>
+                                                        <StraightVertex x="-76" y="44" radius="12"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF653C24" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                            <Node opacity="0" name="S_Boot_Far_LeafScout" id="0:2281">
+                                                <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1541"/>
+                                                <Shape name="Cuff"><Rectangle x="-4" y="-94" width="150" height="38" cornerRadiusTL="17" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF865A36" name="Color"/></Fill></Shape>
+                                                <Shape name="Sole"><Rectangle x="26" y="42" width="212" height="18" cornerRadiusTL="9" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3E2316" name="Color"/></Fill></Shape>
+                                                <Shape name="Upper">
+                                                    <Rectangle x="-4" y="-44" width="132" height="100" cornerRadiusTL="30" name="Shaft"/>
+                                                    <PointsPath isClosed="true" name="Foot">
+                                                        <StraightVertex x="-70" y="-34"/>
+                                                        <StraightVertex x="40" y="-34" radius="24"/>
+                                                        <StraightVertex x="128" y="6" radius="40"/>
+                                                        <StraightVertex x="130" y="44" radius="12"/>
+                                                        <StraightVertex x="-76" y="44" radius="12"/>
+                                                    </PointsPath>
+                                                    <Fill name="Fill"><SolidColor colorValue="FF653C24" name="Color"/></Fill>
+                                                </Shape>
+                                            </Node>
+                                        </Node>
                                         <Shape name="S_FootShape_Far">
                                             <Ellipse x="96" y="12" width="52" height="46" name="Toe1"/>
                                             <Ellipse x="70" y="20" width="54" height="44" name="Toe2"/>
@@ -144,6 +711,60 @@
                                             <Ellipse x="24" y="8" width="196" height="86" name="Sole"/>
                                             <Fill name="Fill"><SolidColor colorValue="FF46221B" name="Color"/></Fill>
                                         </Shape>
+                                    </Node>
+                                    <!-- COSMETIC pants leg slot (pantsId), side far leg (darker) -->
+                                    <Node name="S_PantsLeg_Far" id="0:2260">
+                                        <Node opacity="0" name="S_PantsLeg_Far_JungleRanger" id="0:2262">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                            <Shape name="Cuff"><Rectangle x="0" y="146" width="132" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF566430" name="Color"/></Fill></Shape>
+                                            <Shape name="Leg">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-80" y="-30"/>
+                                                    <StraightVertex x="80" y="-30"/>
+                                                    <StraightVertex x="82" y="40" radius="56"/>
+                                                    <StraightVertex x="64" y="110" radius="40"/>
+                                                    <StraightVertex x="62" y="156" radius="10"/>
+                                                    <StraightVertex x="-62" y="156" radius="10"/>
+                                                    <StraightVertex x="-64" y="110" radius="40"/>
+                                                    <StraightVertex x="-82" y="40" radius="56"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF68763A" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_PantsLeg_Far_WildGuardian" id="0:2263">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                            <Shape name="Cuff"><Rectangle x="0" y="146" width="132" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF2A4122" name="Color"/></Fill></Shape>
+                                            <Shape name="Leg">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-80" y="-30"/>
+                                                    <StraightVertex x="80" y="-30"/>
+                                                    <StraightVertex x="82" y="40" radius="56"/>
+                                                    <StraightVertex x="64" y="110" radius="40"/>
+                                                    <StraightVertex x="62" y="156" radius="10"/>
+                                                    <StraightVertex x="-62" y="156" radius="10"/>
+                                                    <StraightVertex x="-64" y="110" radius="40"/>
+                                                    <StraightVertex x="-82" y="40" radius="56"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FF324B24" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node opacity="0" name="S_PantsLeg_Far_LeafScout" id="0:2261">
+                                            <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                            <Shape name="Cuff"><Rectangle x="0" y="146" width="132" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB49A68" name="Color"/></Fill></Shape>
+                                            <Shape name="Leg">
+                                                <PointsPath isClosed="true" name="Path">
+                                                    <StraightVertex x="-80" y="-30"/>
+                                                    <StraightVertex x="80" y="-30"/>
+                                                    <StraightVertex x="82" y="40" radius="56"/>
+                                                    <StraightVertex x="64" y="110" radius="40"/>
+                                                    <StraightVertex x="62" y="156" radius="10"/>
+                                                    <StraightVertex x="-62" y="156" radius="10"/>
+                                                    <StraightVertex x="-64" y="110" radius="40"/>
+                                                    <StraightVertex x="-82" y="40" radius="56"/>
+                                                </PointsPath>
+                                                <Fill name="Fill"><SolidColor colorValue="FFC9B080" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
                                     </Node>
                                     <Shape name="S_LegShape_Far">
                                         <PointsPath isClosed="true" name="Path">
@@ -183,12 +804,268 @@
                                 </Node>
                             </Node>
                             <Node x="0" y="-590" name="B_Head" id="0:1023">
+                                <!-- COSMETIC hat slot (hatId), back view: above the fur head and the ear backs -->
+                                <Node name="B_Hat" id="0:2100">
+                                    <Node opacity="0" name="B_Hat_JungleRanger" id="0:2102">
+                                        <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1542"/>
+                                        <Shape name="Band"><Rectangle x="0" y="-500" width="468" height="54" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6B4128" name="Color"/></Fill></Shape>
+                                        <Shape name="Button"><Ellipse x="0" y="-698" width="54" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC69E5E" name="Color"/></Fill></Shape>
+                                        <Shape name="Crown">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="-234" y="-470"/>
+                                                <CubicMirroredVertex x="-206" y="-612" rotation="-1.25" distance="60"/>
+                                                <CubicMirroredVertex x="0" y="-700" rotation="0" distance="140"/>
+                                                <CubicMirroredVertex x="206" y="-612" rotation="1.25" distance="60"/>
+                                                <StraightVertex x="234" y="-470"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FFD9B878" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="BrimTop"><Ellipse x="0" y="-470" width="740" height="70" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9B878" name="Color"/></Fill></Shape>
+                                        <Shape name="BrimUnder"><Ellipse x="0" y="-456" width="764" height="88" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC69E5E" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="B_Hat_WildGuardian" id="0:2103">
+                                        <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1543"/>
+                                        <Node x="0" y="-500" name="Flower">
+                                            <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                            <Shape name="Petals">
+                                                <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Shape name="BandLeaves">
+                                            <Ellipse x="-262" y="-462" rotation="-1.3" width="56" height="112" name="L1"/>
+                                            <Ellipse x="-120" y="-458" rotation="-1.45" width="50" height="100" name="L2"/>
+                                            <Ellipse x="120" y="-458" rotation="1.45" width="50" height="100" name="L3"/>
+                                            <Ellipse x="262" y="-462" rotation="1.3" width="56" height="112" name="L4"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF7AAE4A" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Band"><Rectangle x="0" y="-468" width="570" height="54" cornerRadiusTL="27" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF44662A" name="Color"/></Fill></Shape>
+                                        <Shape name="FrontLeaves">
+                                            <Ellipse x="-196" y="-512" rotation="-0.75" width="78" height="156" name="L1"/>
+                                            <Ellipse x="-98" y="-540" rotation="-0.35" width="78" height="156" name="L2"/>
+                                            <Ellipse x="0" y="-552" width="78" height="160" name="L3"/>
+                                            <Ellipse x="98" y="-540" rotation="0.35" width="78" height="156" name="L4"/>
+                                            <Ellipse x="196" y="-512" rotation="0.75" width="78" height="156" name="L5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF558F35" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="BackLeaves">
+                                            <Ellipse x="-240" y="-528" rotation="-0.95" width="84" height="176" name="L1"/>
+                                            <Ellipse x="-146" y="-574" rotation="-0.55" width="84" height="176" name="L2"/>
+                                            <Ellipse x="-50" y="-598" rotation="-0.18" width="84" height="180" name="L3"/>
+                                            <Ellipse x="50" y="-598" rotation="0.18" width="84" height="180" name="L4"/>
+                                            <Ellipse x="146" y="-574" rotation="0.55" width="84" height="176" name="L5"/>
+                                            <Ellipse x="240" y="-528" rotation="0.95" width="84" height="176" name="L6"/>
+                                            <Ellipse x="0" y="-596" width="340" height="236" name="Mound"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF3A722C" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Node opacity="0" name="B_Hat_LeafScout" id="0:2101">
+                                        <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1541"/>
+                                        <Shape x="0" y="-712" name="Sprout">
+                                            <Ellipse x="44" y="-38" rotation="0.55" width="104" height="50" name="LeafL"/>
+                                            <Ellipse x="-42" y="-50" rotation="-0.65" width="110" height="52" name="LeafR"/>
+                                            <Rectangle x="0" y="-14" width="18" height="52" cornerRadiusTL="9" name="Stem"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF9BC75A" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Band">
+                                            <Rectangle x="0" y="-458" width="568" height="56" cornerRadiusTL="28" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Seams">
+                                            <Rectangle x="0" y="-575" width="14" height="250" cornerRadiusTL="7" name="Center"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="LeafPanels">
+                                            <Ellipse x="-110" y="-575" rotation="0.5" width="84" height="176" name="L"/>
+                                            <Ellipse x="110" y="-575" rotation="-0.5" width="84" height="176" name="R"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF76A042" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Dome">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="-284" y="-440"/>
+                                                <CubicMirroredVertex x="-250" y="-610" rotation="-1.15" distance="70"/>
+                                                <CubicMirroredVertex x="0" y="-712" rotation="0" distance="170"/>
+                                                <CubicMirroredVertex x="250" y="-610" rotation="1.15" distance="70"/>
+                                                <StraightVertex x="284" y="-440"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FF66903A" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                </Node>
                                 <Image assetId="0:1101" x="0" y="-342" scaleX="1.61" scaleY="1.61" name="B_HeadImage" id="0:1031"/>
                                 <Node x="-239" y="-344" name="B_Ear_L" id="0:1024">
                                     <Image assetId="0:1104" x="-64.5" y="-86" scaleX="1.27" scaleY="1.27" name="B_EarImage_L"/>
                                 </Node>
                                 <Node x="239" y="-344" name="B_Ear_R" id="0:1025">
                                     <Image assetId="0:1105" x="64.5" y="-86" scaleX="1.27" scaleY="1.27" name="B_EarImage_R"/>
+                                </Node>
+                            </Node>
+                            <!-- COSMETIC clothes torso slot (clothesId), back view: tail stays in front of it -->
+                            <Node name="B_Clothes" id="0:2110">
+                                <Node opacity="0" name="B_Clothes_JungleRanger" id="0:2112">
+                                    <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="Scarf">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-120" y="-608" radius="16"/>
+                                            <StraightVertex x="120" y="-608" radius="16"/>
+                                            <StraightVertex x="0" y="-506" radius="22"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE0793A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Yoke"><Rectangle x="0" y="-520" width="300" height="14" cornerRadiusTL="7" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5D6931" name="Color"/></Fill></Shape>
+                                    <Shape name="Vest">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-182" y="-614"/>
+                                            <StraightVertex x="182" y="-614"/>
+                                            <StraightVertex x="212" y="-520" radius="70"/>
+                                            <StraightVertex x="218" y="-420" radius="90"/>
+                                            <StraightVertex x="250" y="-322" radius="70"/>
+                                            <StraightVertex x="256" y="-268" radius="16"/>
+                                            <StraightVertex x="-256" y="-268" radius="16"/>
+                                            <StraightVertex x="-250" y="-322" radius="70"/>
+                                            <StraightVertex x="-218" y="-420" radius="90"/>
+                                            <StraightVertex x="-212" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF66733A" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="B_Clothes_WildGuardian" id="0:2113">
+                                    <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                    <Shape name="NeckLeaf"><Ellipse x="0" y="-560" width="150" height="100" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86BA52" name="Color"/></Fill></Shape>
+                                    <Shape name="BackLeaves">
+                                        <Ellipse x="0" y="-440" width="116" height="240" name="C"/>
+                                        <Ellipse x="-130" y="-420" rotation="0.35" width="108" height="226" name="L"/>
+                                        <Ellipse x="130" y="-420" rotation="-0.35" width="108" height="226" name="R"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="HemLeaves">
+                                        <Ellipse x="-196" y="-262" rotation="0.3" width="80" height="150" name="H1"/>
+                                        <Ellipse x="-98" y="-248" rotation="0.15" width="80" height="156" name="H2"/>
+                                        <Ellipse x="0" y="-244" width="80" height="160" name="H3"/>
+                                        <Ellipse x="98" y="-248" rotation="-0.15" width="80" height="156" name="H4"/>
+                                        <Ellipse x="196" y="-262" rotation="-0.3" width="80" height="150" name="H5"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF4C8634" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Tunic">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-180" y="-618"/>
+                                            <StraightVertex x="180" y="-618"/>
+                                            <StraightVertex x="214" y="-520" radius="70"/>
+                                            <StraightVertex x="222" y="-420" radius="90"/>
+                                            <StraightVertex x="256" y="-322" radius="70"/>
+                                            <StraightVertex x="262" y="-262"/>
+                                            <StraightVertex x="-262" y="-262"/>
+                                            <StraightVertex x="-256" y="-322" radius="70"/>
+                                            <StraightVertex x="-222" y="-420" radius="90"/>
+                                            <StraightVertex x="-214" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF365F28" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="B_Clothes_LeafScout" id="0:2111">
+                                    <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Scarf">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-120" y="-608" radius="16"/>
+                                            <StraightVertex x="120" y="-608" radius="16"/>
+                                            <StraightVertex x="0" y="-500" radius="22"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE8C94C" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Belt">
+                                        <Rectangle x="0" y="-300" width="488" height="34" cornerRadiusTL="14" name="Path"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7A4A2C" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="LeafPrint">
+                                        <Ellipse x="-110" y="-450" rotation="0.6" width="56" height="116" name="L1"/>
+                                        <Ellipse x="120" y="-400" rotation="-0.6" width="56" height="116" name="L2"/>
+                                        <Ellipse x="10" y="-380" rotation="0.2" width="52" height="104" name="L3"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7CA846" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Tunic">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-175" y="-618"/>
+                                            <StraightVertex x="175" y="-618"/>
+                                            <StraightVertex x="210" y="-520" radius="70"/>
+                                            <StraightVertex x="218" y="-420" radius="90"/>
+                                            <StraightVertex x="252" y="-322" radius="70"/>
+                                            <StraightVertex x="258" y="-262"/>
+                                            <StraightVertex x="-258" y="-262"/>
+                                            <StraightVertex x="-252" y="-322" radius="70"/>
+                                            <StraightVertex x="-218" y="-420" radius="90"/>
+                                            <StraightVertex x="-210" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <Ellipse x="-206" y="-262" rotation="0.35" width="104" height="72" name="Hem1"/>
+                                        <Ellipse x="-104" y="-256" rotation="0.15" width="110" height="76" name="Hem2"/>
+                                        <Ellipse x="0" y="-252" width="112" height="78" name="Hem3"/>
+                                        <Ellipse x="104" y="-256" rotation="-0.15" width="110" height="76" name="Hem4"/>
+                                        <Ellipse x="206" y="-262" rotation="-0.35" width="104" height="72" name="Hem5"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF66903A" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                            <!-- COSMETIC pants waist slot (pantsId), back view -->
+                            <Node name="B_PantsWaist" id="0:2120">
+                                <Node opacity="0" name="B_PantsWaist_JungleRanger" id="0:2122">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="Loops">
+                                        <Rectangle x="-150" y="-298" width="18" height="46" cornerRadiusTL="4" name="L"/>
+                                        <Rectangle x="0" y="-298" width="18" height="46" cornerRadiusTL="4" name="C"/>
+                                        <Rectangle x="150" y="-298" width="18" height="46" cornerRadiusTL="4" name="R"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Belt"><Rectangle x="0" y="-298" width="504" height="36" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                    <Shape name="Seam"><Rectangle x="0" y="-222" width="10" height="80" cornerRadiusTL="5" name="Center"/><Fill name="Fill"><SolidColor colorValue="FF66763A" name="Color"/></Fill></Shape>
+                                    <Shape name="Waist">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-252" y="-312"/>
+                                            <StraightVertex x="252" y="-312"/>
+                                            <StraightVertex x="256" y="-240" radius="56"/>
+                                            <StraightVertex x="206" y="-176" radius="60"/>
+                                            <StraightVertex x="-206" y="-176" radius="60"/>
+                                            <StraightVertex x="-256" y="-240" radius="56"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF778741" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="B_PantsWaist_WildGuardian" id="0:2123">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                    <Shape name="Belt"><Rectangle x="0" y="-298" width="504" height="34" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                    <Shape name="Seam"><Rectangle x="0" y="-222" width="10" height="80" cornerRadiusTL="5" name="Center"/><Fill name="Fill"><SolidColor colorValue="FF324B24" name="Color"/></Fill></Shape>
+                                    <Shape name="Waist">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-252" y="-312"/>
+                                            <StraightVertex x="252" y="-312"/>
+                                            <StraightVertex x="256" y="-240" radius="56"/>
+                                            <StraightVertex x="206" y="-176" radius="60"/>
+                                            <StraightVertex x="-206" y="-176" radius="60"/>
+                                            <StraightVertex x="-256" y="-240" radius="56"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF3A5529" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="B_PantsWaist_LeafScout" id="0:2121">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Seam">
+                                        <Rectangle x="0" y="-222" width="10" height="80" cornerRadiusTL="5" name="Center"/>
+                                        <Rectangle x="0" y="-300" width="500" height="18" cornerRadiusTL="9" name="Waistband"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFCDB07A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Waist">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-252" y="-312"/>
+                                            <StraightVertex x="252" y="-312"/>
+                                            <StraightVertex x="256" y="-240" radius="56"/>
+                                            <StraightVertex x="206" y="-176" radius="60"/>
+                                            <StraightVertex x="-206" y="-176" radius="60"/>
+                                            <StraightVertex x="-256" y="-240" radius="56"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFDCC493" name="Color"/></Fill>
+                                    </Shape>
                                 </Node>
                             </Node>
                             <Image assetId="0:1116" x="0" y="-380" scaleX="1.36" scaleY="1.25" name="B_Body" id="0:1030"/>
@@ -201,6 +1078,36 @@
                                 <Node x="0" y="185" name="B_Paw_L" id="0:1027">
                                     <Image assetId="0:1120" rotation="2.78" scaleX="0.95" scaleY="0.95" name="B_PawImage_L"/>
                                 </Node>
+                                <!-- COSMETIC sleeve slot (clothesId), back view left arm -->
+                                <Node name="B_Sleeve_L" id="0:2130">
+                                    <Node opacity="0" name="B_Sleeve_L_JungleRanger" id="0:2132">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                        <Shape name="Cuff"><Rectangle x="0" y="-38" width="126" height="28" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC9AD74" name="Color"/></Fill></Shape>
+                                        <Shape name="Sleeve"><Rectangle x="0" y="-96" width="122" height="118" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFDCC48D" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="B_Sleeve_L_WildGuardian" id="0:2133">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                        <Shape name="Leaf">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="0" y="-168" radius="20"/>
+                                                <StraightVertex x="72" y="-92" radius="56"/>
+                                                <StraightVertex x="0" y="-8" radius="8"/>
+                                                <StraightVertex x="-72" y="-92" radius="56"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FF558F35" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Under"><Rectangle x="0" y="-100" width="120" height="110" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF365F28" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="B_Sleeve_L_LeafScout" id="0:2131">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                        <Shape name="Sleeve">
+                                            <Rectangle x="0" y="-92" width="122" height="126" cornerRadiusTL="56" name="Cap"/>
+                                            <Ellipse x="-30" y="-34" width="64" height="46" name="Hem1"/>
+                                            <Ellipse x="30" y="-34" width="64" height="46" name="Hem2"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF66903A" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                </Node>
                                 <Shape name="B_ArmShape_L">
                                     <Rectangle width="96" height="320" originX="0.5" originY="0.44" cornerRadiusTL="48" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FF562C22" name="Color"/></Fill>
@@ -209,6 +1116,36 @@
                             <Node x="225" y="-520" rotation="-0.36" name="B_Arm_R" id="0:1028">
                                 <Node x="0" y="185" name="B_Paw_R" id="0:1029">
                                     <Image assetId="0:1121" rotation="-2.78" scaleX="0.95" scaleY="0.95" name="B_PawImage_R"/>
+                                </Node>
+                                <!-- COSMETIC sleeve slot (clothesId), back view right arm -->
+                                <Node name="B_Sleeve_R" id="0:2140">
+                                    <Node opacity="0" name="B_Sleeve_R_JungleRanger" id="0:2142">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                        <Shape name="Cuff"><Rectangle x="0" y="-38" width="126" height="28" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC9AD74" name="Color"/></Fill></Shape>
+                                        <Shape name="Sleeve"><Rectangle x="0" y="-96" width="122" height="118" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFDCC48D" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="B_Sleeve_R_WildGuardian" id="0:2143">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                        <Shape name="Leaf">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="0" y="-168" radius="20"/>
+                                                <StraightVertex x="72" y="-92" radius="56"/>
+                                                <StraightVertex x="0" y="-8" radius="8"/>
+                                                <StraightVertex x="-72" y="-92" radius="56"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FF558F35" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Under"><Rectangle x="0" y="-100" width="120" height="110" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF365F28" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="B_Sleeve_R_LeafScout" id="0:2141">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                        <Shape name="Sleeve">
+                                            <Rectangle x="0" y="-92" width="122" height="126" cornerRadiusTL="56" name="Cap"/>
+                                            <Ellipse x="-30" y="-34" width="64" height="46" name="Hem1"/>
+                                            <Ellipse x="30" y="-34" width="64" height="46" name="Hem2"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF66903A" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
                                 </Node>
                                 <Shape name="B_ArmShape_R">
                                     <Rectangle width="96" height="320" originX="0.5" originY="0.44" cornerRadiusTL="48" name="Path"/>
@@ -256,6 +1193,128 @@
                                         <Image assetId="0:1114" originY="0" scaleX="1.05" scaleY="1.05" name="F_LaughImage"/>
                                     </Node>
                                 </Node>
+                                <!-- COSMETIC hat slot (hatId). Above the head art and ears, below the face group
+                                     so the raised paws (draw-ruled above the brows) still pass in front of it. -->
+                                <Node name="F_Hat" id="0:2000">
+                                    <Node opacity="0" name="F_Hat_JungleRanger" id="0:2002">
+                                        <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1542"/>
+                                        <Shape name="BadgeLeaf"><Ellipse x="0" y="-500" width="24" height="42" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7FA046" name="Color"/></Fill></Shape>
+                                        <Shape name="Badge"><Ellipse x="0" y="-500" width="70" height="70" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCFAA6A" name="Color"/></Fill></Shape>
+                                        <Shape name="Band"><Rectangle x="0" y="-500" width="468" height="54" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6B4128" name="Color"/></Fill></Shape>
+                                        <Shape name="Button"><Ellipse x="0" y="-698" width="54" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCFAA6A" name="Color"/></Fill></Shape>
+                                        <Shape name="Shine"><Ellipse x="-96" y="-606" rotation="0.45" width="56" height="118" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFEDD4A0" name="Color"/></Fill></Shape>
+                                        <Shape name="Crown">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="-234" y="-470"/>
+                                                <CubicMirroredVertex x="-206" y="-612" rotation="-1.25" distance="60"/>
+                                                <CubicMirroredVertex x="0" y="-700" rotation="0" distance="140"/>
+                                                <CubicMirroredVertex x="206" y="-612" rotation="1.25" distance="60"/>
+                                                <StraightVertex x="234" y="-470"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FFE2C287" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="BrimTop"><Ellipse x="0" y="-470" width="740" height="70" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE2C287" name="Color"/></Fill></Shape>
+                                        <Shape name="BrimUnder"><Ellipse x="0" y="-456" width="764" height="88" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC69E5E" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="F_Hat_WildGuardian" id="0:2003">
+                                        <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1543"/>
+                                        <Node x="-160" y="-486" scaleX="0.9" scaleY="0.9" name="FlowerL">
+                                            <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                            <Shape name="Petals">
+                                                <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node x="0" y="-500" scaleX="1.2" scaleY="1.2" name="FlowerC">
+                                            <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                            <Shape name="Petals">
+                                                <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Node x="160" y="-486" scaleX="0.9" scaleY="0.9" name="FlowerR">
+                                            <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                            <Shape name="Petals">
+                                                <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                                <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                                <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                                <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                                <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                                <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                            </Shape>
+                                        </Node>
+                                        <Shape name="BandLeaves">
+                                            <Ellipse x="-262" y="-462" rotation="-1.3" width="56" height="112" name="L1"/>
+                                            <Ellipse x="-80" y="-458" rotation="-1.45" width="50" height="100" name="L2"/>
+                                            <Ellipse x="80" y="-458" rotation="1.45" width="50" height="100" name="L3"/>
+                                            <Ellipse x="262" y="-462" rotation="1.3" width="56" height="112" name="L4"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF86BA52" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Band"><Rectangle x="0" y="-468" width="570" height="54" cornerRadiusTL="27" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4A6E2C" name="Color"/></Fill></Shape>
+                                        <Shape name="FrontLeaves">
+                                            <Ellipse x="-196" y="-512" rotation="-0.75" width="78" height="156" name="L1"/>
+                                            <Ellipse x="-98" y="-540" rotation="-0.35" width="78" height="156" name="L2"/>
+                                            <Ellipse x="0" y="-552" width="78" height="160" name="L3"/>
+                                            <Ellipse x="98" y="-540" rotation="0.35" width="78" height="156" name="L4"/>
+                                            <Ellipse x="196" y="-512" rotation="0.75" width="78" height="156" name="L5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="BackLeaves">
+                                            <Ellipse x="-240" y="-528" rotation="-0.95" width="84" height="176" name="L1"/>
+                                            <Ellipse x="-146" y="-574" rotation="-0.55" width="84" height="176" name="L2"/>
+                                            <Ellipse x="-50" y="-598" rotation="-0.18" width="84" height="180" name="L3"/>
+                                            <Ellipse x="50" y="-598" rotation="0.18" width="84" height="180" name="L4"/>
+                                            <Ellipse x="146" y="-574" rotation="0.55" width="84" height="176" name="L5"/>
+                                            <Ellipse x="240" y="-528" rotation="0.95" width="84" height="176" name="L6"/>
+                                            <Ellipse x="10" y="-596" width="340" height="236" name="Mound"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF3F7A30" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Node opacity="0" name="F_Hat_LeafScout" id="0:2001">
+                                        <DataBindContext sourcePathIds="0:1500-0:1530" propertyKey="18" converterId="0:1541"/>
+                                        <Shape x="0" y="-712" name="Sprout">
+                                            <Ellipse x="-44" y="-38" rotation="-0.55" width="104" height="50" name="LeafL"/>
+                                            <Ellipse x="42" y="-50" rotation="0.65" width="110" height="52" name="LeafR"/>
+                                            <Rectangle x="0" y="-14" width="18" height="52" cornerRadiusTL="9" name="Stem"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF9BC75A" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Visor">
+                                            <Ellipse x="0" y="-440" width="470" height="54" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF4E7A2E" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Band">
+                                            <Rectangle x="0" y="-458" width="556" height="50" cornerRadiusTL="25" name="Path"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Seams">
+                                            <Rectangle x="0" y="-575" width="14" height="250" cornerRadiusTL="7" name="Center"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="LeafPanels">
+                                            <Ellipse x="-110" y="-575" rotation="0.5" width="84" height="176" name="L"/>
+                                            <Ellipse x="110" y="-575" rotation="-0.5" width="84" height="176" name="R"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF82AD48" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Dome">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="-284" y="-450"/>
+                                                <CubicMirroredVertex x="-250" y="-610" rotation="-1.15" distance="70"/>
+                                                <CubicMirroredVertex x="0" y="-712" rotation="0" distance="170"/>
+                                                <CubicMirroredVertex x="250" y="-610" rotation="1.15" distance="70"/>
+                                                <StraightVertex x="284" y="-450"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                </Node>
                                 <Image assetId="0:1100" x="0" y="-342" scaleX="1.61" scaleY="1.61" name="F_HeadImage" id="0:1056"/>
                                 <Node x="-239" y="-344" name="F_Ear_L" id="0:1057">
                                     <Image assetId="0:1102" x="-64.5" y="-86" scaleX="1.27" scaleY="1.27" name="F_EarImage_L"/>
@@ -287,12 +1346,241 @@
                                     <Ellipse width="62" height="92" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FFD89B55" name="Color"/></Fill>
                                 </Shape>
-                                <Shape x="0" y="22" name="Bag">
+                                <Shape x="0" y="22" name="Bag" id="0:2090">
                                     <Ellipse width="226" height="184" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FFC98843" name="Color"/></Fill>
                                 </Shape>
                             </Node>
 
+                            <!-- COSMETIC clothes torso slot (clothesId): above the body, below the pouch -->
+                            <Node name="F_Clothes" id="0:2010">
+                                <Node opacity="0" name="F_Clothes_JungleRanger" id="0:2012">
+                                    <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="ScarfKnot"><Ellipse x="0" y="-574" width="84" height="60" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC9652E" name="Color"/></Fill></Shape>
+                                    <Shape name="Scarf">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-160" y="-606" radius="20"/>
+                                            <StraightVertex x="160" y="-606" radius="20"/>
+                                            <StraightVertex x="0" y="-470" radius="24"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE0793A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Flaps">
+                                        <Rectangle x="-140" y="-418" width="104" height="28" cornerRadiusTL="10" name="HipL"/>
+                                        <Rectangle x="140" y="-418" width="104" height="28" cornerRadiusTL="10" name="HipR"/>
+                                        <Rectangle x="-122" y="-528" width="84" height="24" cornerRadiusTL="9" name="ChestL"/>
+                                        <Rectangle x="122" y="-528" width="84" height="24" cornerRadiusTL="9" name="ChestR"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF4F5A2A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Pockets">
+                                        <Rectangle x="-140" y="-378" width="96" height="92" cornerRadiusTL="12" name="HipL"/>
+                                        <Rectangle x="140" y="-378" width="96" height="92" cornerRadiusTL="12" name="HipR"/>
+                                        <Rectangle x="-122" y="-500" width="76" height="64" cornerRadiusTL="10" name="ChestL"/>
+                                        <Rectangle x="122" y="-500" width="76" height="64" cornerRadiusTL="10" name="ChestR"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF5D6931" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Vest">
+                                        <PointsPath isClosed="true" name="Left">
+                                            <StraightVertex x="-182" y="-614"/>
+                                            <StraightVertex x="-62" y="-614"/>
+                                            <StraightVertex x="-34" y="-470" radius="24"/>
+                                            <StraightVertex x="-44" y="-268" radius="16"/>
+                                            <StraightVertex x="-256" y="-268" radius="16"/>
+                                            <StraightVertex x="-250" y="-322" radius="70"/>
+                                            <StraightVertex x="-218" y="-420" radius="90"/>
+                                            <StraightVertex x="-212" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <PointsPath isClosed="true" name="Right">
+                                            <StraightVertex x="62" y="-614"/>
+                                            <StraightVertex x="182" y="-614"/>
+                                            <StraightVertex x="212" y="-520" radius="70"/>
+                                            <StraightVertex x="218" y="-420" radius="90"/>
+                                            <StraightVertex x="250" y="-322" radius="70"/>
+                                            <StraightVertex x="256" y="-268" radius="16"/>
+                                            <StraightVertex x="44" y="-268" radius="16"/>
+                                            <StraightVertex x="34" y="-470" radius="24"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF6E7B3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Shirt">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-175" y="-618"/>
+                                            <StraightVertex x="175" y="-618"/>
+                                            <StraightVertex x="210" y="-520" radius="70"/>
+                                            <StraightVertex x="216" y="-420" radius="90"/>
+                                            <StraightVertex x="248" y="-322" radius="70"/>
+                                            <StraightVertex x="252" y="-262" radius="16"/>
+                                            <StraightVertex x="-252" y="-262" radius="16"/>
+                                            <StraightVertex x="-248" y="-322" radius="70"/>
+                                            <StraightVertex x="-216" y="-420" radius="90"/>
+                                            <StraightVertex x="-210" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE7CF98" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="F_Clothes_WildGuardian" id="0:2013">
+                                    <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                    <Node x="0" y="-552" scaleX="0.8" scaleY="0.8" name="ClaspFlower">
+                                        <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                        <Shape name="Petals">
+                                            <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                            <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                            <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                            <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                            <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="Clasp"><Ellipse x="0" y="-552" width="104" height="104" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD9A441" name="Color"/></Fill></Shape>
+                                    <Shape name="ClaspRim"><Ellipse x="0" y="-552" width="124" height="124" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFAE7A2C" name="Color"/></Fill></Shape>
+                                    <Shape name="CapeLight">
+                                        <Ellipse x="-96" y="-470" rotation="0.42" width="86" height="190" name="L1"/>
+                                        <Ellipse x="96" y="-470" rotation="-0.42" width="86" height="190" name="L2"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF86BA52" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="CapeMid">
+                                        <Ellipse x="-176" y="-500" rotation="0.75" width="100" height="220" name="L1"/>
+                                        <Ellipse x="176" y="-500" rotation="-0.75" width="100" height="220" name="L2"/>
+                                        <Ellipse x="-200" y="-370" rotation="0.25" width="96" height="200" name="L3"/>
+                                        <Ellipse x="200" y="-370" rotation="-0.25" width="96" height="200" name="L4"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="HemLeaves">
+                                        <Ellipse x="-196" y="-262" rotation="0.3" width="80" height="150" name="H1"/>
+                                        <Ellipse x="-118" y="-248" rotation="0.15" width="80" height="156" name="H2"/>
+                                        <Ellipse x="118" y="-248" rotation="-0.15" width="80" height="156" name="H4"/>
+                                        <Ellipse x="196" y="-262" rotation="-0.3" width="80" height="150" name="H5"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF4C8634" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Inner">
+                                        <Ellipse x="0" y="-356" width="128" height="210" name="Path"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFEFE0B8" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Tunic">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-180" y="-618"/>
+                                            <StraightVertex x="180" y="-618"/>
+                                            <StraightVertex x="214" y="-520" radius="70"/>
+                                            <StraightVertex x="222" y="-420" radius="90"/>
+                                            <StraightVertex x="256" y="-322" radius="70"/>
+                                            <StraightVertex x="262" y="-262"/>
+                                            <StraightVertex x="-262" y="-262"/>
+                                            <StraightVertex x="-256" y="-322" radius="70"/>
+                                            <StraightVertex x="-222" y="-420" radius="90"/>
+                                            <StraightVertex x="-214" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF3B6A2C" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="F_Clothes_LeafScout" id="0:2011">
+                                    <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="ScarfKnot">
+                                        <Ellipse x="0" y="-572" width="86" height="62" name="Path"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFD9B436" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Scarf">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-170" y="-606" radius="20"/>
+                                            <StraightVertex x="170" y="-606" radius="20"/>
+                                            <StraightVertex x="0" y="-452" radius="26"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE8C94C" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Buckle">
+                                        <Rectangle x="0" y="-300" width="62" height="48" cornerRadiusTL="10" name="Path"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE8C94C" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Belt">
+                                        <Rectangle x="0" y="-300" width="488" height="34" cornerRadiusTL="14" name="Path"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7A4A2C" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="LeafPrint">
+                                        <Ellipse x="-120" y="-470" rotation="0.7" width="56" height="116" name="L1"/>
+                                        <Ellipse x="130" y="-420" rotation="-0.6" width="56" height="116" name="L2"/>
+                                        <Ellipse x="-150" y="-372" rotation="-0.5" width="52" height="104" name="L3"/>
+                                        <Ellipse x="110" y="-540" rotation="0.5" width="48" height="96" name="L4"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Tunic">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-175" y="-618"/>
+                                            <StraightVertex x="175" y="-618"/>
+                                            <StraightVertex x="210" y="-520" radius="70"/>
+                                            <StraightVertex x="218" y="-420" radius="90"/>
+                                            <StraightVertex x="252" y="-322" radius="70"/>
+                                            <StraightVertex x="258" y="-262"/>
+                                            <StraightVertex x="-258" y="-262"/>
+                                            <StraightVertex x="-252" y="-322" radius="70"/>
+                                            <StraightVertex x="-218" y="-420" radius="90"/>
+                                            <StraightVertex x="-210" y="-520" radius="70"/>
+                                        </PointsPath>
+                                        <Ellipse x="-206" y="-262" rotation="0.35" width="104" height="72" name="Hem1"/>
+                                        <Ellipse x="-104" y="-256" rotation="0.15" width="110" height="76" name="Hem2"/>
+                                        <Ellipse x="0" y="-252" width="112" height="78" name="Hem3"/>
+                                        <Ellipse x="104" y="-256" rotation="-0.15" width="110" height="76" name="Hem4"/>
+                                        <Ellipse x="206" y="-262" rotation="-0.35" width="104" height="72" name="Hem5"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                            <!-- COSMETIC pants waist slot (pantsId): below the clothes, covers the hips -->
+                            <Node name="F_PantsWaist" id="0:2020">
+                                <Node opacity="0" name="F_PantsWaist_JungleRanger" id="0:2022">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="BuckleHole"><Rectangle x="0" y="-298" width="30" height="20" cornerRadiusTL="4" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                    <Shape name="Buckle"><Rectangle x="0" y="-298" width="60" height="44" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC9A35A" name="Color"/></Fill></Shape>
+                                    <Shape name="Belt"><Rectangle x="0" y="-298" width="504" height="36" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                    <Shape name="Seam"><Rectangle x="0" y="-222" width="10" height="72" cornerRadiusTL="5" name="Fly"/><Fill name="Fill"><SolidColor colorValue="FF66763A" name="Color"/></Fill></Shape>
+                                    <Shape name="Waist">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-252" y="-312"/>
+                                            <StraightVertex x="252" y="-312"/>
+                                            <StraightVertex x="256" y="-240" radius="56"/>
+                                            <StraightVertex x="206" y="-176" radius="60"/>
+                                            <StraightVertex x="-206" y="-176" radius="60"/>
+                                            <StraightVertex x="-256" y="-240" radius="56"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7F8F47" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="F_PantsWaist_WildGuardian" id="0:2023">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                    <Shape name="BuckleHole"><Rectangle x="0" y="-298" width="30" height="20" cornerRadiusTL="4" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                    <Shape name="Buckle"><Rectangle x="0" y="-298" width="58" height="42" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB98F4A" name="Color"/></Fill></Shape>
+                                    <Shape name="Belt"><Rectangle x="0" y="-298" width="504" height="34" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5A3A22" name="Color"/></Fill></Shape>
+                                    <Shape name="Seam"><Rectangle x="0" y="-222" width="10" height="72" cornerRadiusTL="5" name="Fly"/><Fill name="Fill"><SolidColor colorValue="FF324B24" name="Color"/></Fill></Shape>
+                                    <Shape name="Waist">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-252" y="-312"/>
+                                            <StraightVertex x="252" y="-312"/>
+                                            <StraightVertex x="256" y="-240" radius="56"/>
+                                            <StraightVertex x="206" y="-176" radius="60"/>
+                                            <StraightVertex x="-206" y="-176" radius="60"/>
+                                            <StraightVertex x="-256" y="-240" radius="56"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF3E5A2C" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="F_PantsWaist_LeafScout" id="0:2021">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Seam">
+                                        <Rectangle x="0" y="-222" width="10" height="70" cornerRadiusTL="5" name="Fly"/>
+                                        <Rectangle x="0" y="-300" width="500" height="18" cornerRadiusTL="9" name="Waistband"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFCDB07A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Waist">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-252" y="-312"/>
+                                            <StraightVertex x="252" y="-312"/>
+                                            <StraightVertex x="256" y="-240" radius="56"/>
+                                            <StraightVertex x="206" y="-176" radius="60"/>
+                                            <StraightVertex x="-206" y="-176" radius="60"/>
+                                            <StraightVertex x="-256" y="-240" radius="56"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE6CFA0" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Image assetId="0:1115" x="0" y="-380" scaleX="1.36" scaleY="1.25" name="F_Body" id="0:1071"/>
                             <Shape x="0" y="-600" name="F_Neck">
                                 <Ellipse width="300" height="170" name="Path"/>
@@ -315,6 +1603,37 @@
                                         </DrawRules>
                                     </Image>
                                 </Node>
+                                <!-- COSMETIC sleeve slot (clothesId), front left arm -->
+                                <Node name="F_Sleeve_L" id="0:2030">
+                                    <Node opacity="0" name="F_Sleeve_L_JungleRanger" id="0:2032">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                        <Shape name="Cuff"><Rectangle x="0" y="-38" width="126" height="28" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD2B67E" name="Color"/></Fill></Shape>
+                                        <Shape name="Sleeve"><Rectangle x="0" y="-96" width="122" height="118" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE7CF98" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="F_Sleeve_L_WildGuardian" id="0:2033">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                        <Shape name="Leaf">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="0" y="-168" radius="20"/>
+                                                <StraightVertex x="72" y="-92" radius="56"/>
+                                                <StraightVertex x="0" y="-8" radius="8"/>
+                                                <StraightVertex x="-72" y="-92" radius="56"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Under"><Rectangle x="0" y="-100" width="120" height="110" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3B6A2C" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="F_Sleeve_L_LeafScout" id="0:2031">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                        <Shape name="Print"><Ellipse x="12" y="-96" rotation="0.5" width="38" height="78" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill></Shape>
+                                        <Shape name="Sleeve">
+                                            <Rectangle x="0" y="-92" width="122" height="126" cornerRadiusTL="56" name="Cap"/>
+                                            <Ellipse x="-30" y="-34" width="64" height="46" name="Hem1"/>
+                                            <Ellipse x="30" y="-34" width="64" height="46" name="Hem2"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                </Node>
                                 <Shape name="F_ArmShape_L">
                                     <Rectangle width="96" height="320" originX="0.5" originY="0.44" cornerRadiusTL="48" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FF562C22" name="Color"/></Fill>
@@ -323,7 +1642,7 @@
                                     <Rectangle width="88" height="180" originX="0.5" originY="0.12" cornerRadiusTL="44" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FF562C22" name="Color"/></Fill>
                                     <DrawRules drawTargetId="0:1084" name="Rules">
-                                        <DrawTarget drawableId="0:1071" placementValue="before" name="Above body" id="0:1084"/>
+                                        <DrawTarget drawableId="0:2090" placementValue="after" name="Above clothes, below pouch" id="0:1084"/>
                                     </DrawRules>
                                 </Shape>
                             </Node>
@@ -340,6 +1659,37 @@
                                         </DrawRules>
                                     </Image>
                                 </Node>
+                                <!-- COSMETIC sleeve slot (clothesId), front right arm -->
+                                <Node name="F_Sleeve_R" id="0:2040">
+                                    <Node opacity="0" name="F_Sleeve_R_JungleRanger" id="0:2042">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1542"/>
+                                        <Shape name="Cuff"><Rectangle x="0" y="-38" width="126" height="28" cornerRadiusTL="12" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFD2B67E" name="Color"/></Fill></Shape>
+                                        <Shape name="Sleeve"><Rectangle x="0" y="-96" width="122" height="118" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE7CF98" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="F_Sleeve_R_WildGuardian" id="0:2043">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1543"/>
+                                        <Shape name="Leaf">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <StraightVertex x="0" y="-168" radius="20"/>
+                                                <StraightVertex x="72" y="-92" radius="56"/>
+                                                <StraightVertex x="0" y="-8" radius="8"/>
+                                                <StraightVertex x="-72" y="-92" radius="56"/>
+                                            </PointsPath>
+                                            <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                        </Shape>
+                                        <Shape name="Under"><Rectangle x="0" y="-100" width="120" height="110" cornerRadiusTL="52" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3B6A2C" name="Color"/></Fill></Shape>
+                                    </Node>
+                                    <Node opacity="0" name="F_Sleeve_R_LeafScout" id="0:2041">
+                                        <DataBindContext sourcePathIds="0:1500-0:1531" propertyKey="18" converterId="0:1541"/>
+                                        <Shape name="Print"><Ellipse x="-12" y="-96" rotation="-0.5" width="38" height="78" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill></Shape>
+                                        <Shape name="Sleeve">
+                                            <Rectangle x="0" y="-92" width="122" height="126" cornerRadiusTL="56" name="Cap"/>
+                                            <Ellipse x="-30" y="-34" width="64" height="46" name="Hem1"/>
+                                            <Ellipse x="30" y="-34" width="64" height="46" name="Hem2"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                </Node>
                                 <Shape name="F_ArmShape_R">
                                     <Rectangle width="96" height="320" originX="0.5" originY="0.44" cornerRadiusTL="48" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FF562C22" name="Color"/></Fill>
@@ -348,7 +1698,7 @@
                                     <Rectangle width="88" height="180" originX="0.5" originY="0.12" cornerRadiusTL="44" name="Path"/>
                                     <Fill name="Fill"><SolidColor colorValue="FF562C22" name="Color"/></Fill>
                                     <DrawRules drawTargetId="0:1085" name="Rules">
-                                        <DrawTarget drawableId="0:1071" placementValue="before" name="Above body" id="0:1085"/>
+                                        <DrawTarget drawableId="0:2090" placementValue="after" name="Above clothes, below pouch" id="0:1085"/>
                                     </DrawRules>
                                 </Shape>
                             </Node>
@@ -359,6 +1709,66 @@
                     <Node name="Legs" id="0:1090">
                         <!-- paw-feet: a rounded sole with an instep rising to the ankle and three toe bumps -->
                         <Node x="-140" y="-46" name="Foot_L" id="0:1091">
+                            <!-- COSMETIC boot slot (bootsId), left foot (front + back views). Sole bottom at y 57 = the paw's toe line. -->
+                            <Node name="Boot_L" id="0:2070">
+                                <Node opacity="0" name="Boot_L_JungleRanger" id="0:2072">
+                                    <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="Laces">
+                                        <Rectangle x="0" y="-76" rotation="0.45" width="60" height="10" cornerRadiusTL="5" name="X1a"/>
+                                        <Rectangle x="0" y="-76" rotation="-0.45" width="60" height="10" cornerRadiusTL="5" name="X1b"/>
+                                        <Rectangle x="0" y="-42" rotation="0.45" width="60" height="10" cornerRadiusTL="5" name="X2a"/>
+                                        <Rectangle x="0" y="-42" rotation="-0.45" width="60" height="10" cornerRadiusTL="5" name="X2b"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFEAD7AE" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Tongue"><Rectangle x="0" y="-60" width="66" height="96" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6E4027" name="Color"/></Fill></Shape>
+                                    <Shape name="Collar"><Rectangle x="0" y="-104" width="168" height="36" cornerRadiusTL="15" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6E4027" name="Color"/></Fill></Shape>
+                                    <Shape name="Sole"><Rectangle x="0" y="46" width="222" height="24" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F2519" name="Color"/></Fill></Shape>
+                                    <Shape name="ToeCap"><Ellipse x="0" y="22" width="180" height="54" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7A4A2D" name="Color"/></Fill></Shape>
+                                    <Shape name="Upper">
+                                        <Rectangle x="0" y="-52" width="150" height="104" cornerRadiusTL="34" name="Shaft"/>
+                                        <Ellipse x="0" y="8" width="212" height="96" name="Foot"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF8A5433" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="Boot_L_WildGuardian" id="0:2073">
+                                    <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1543"/>
+                                    <Node x="0" y="-104" scaleX="0.55" scaleY="0.55" name="Flower">
+                                        <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                        <Shape name="Petals">
+                                            <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                            <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                            <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                            <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                            <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="LeafCuff">
+                                        <Ellipse x="-58" y="-104" rotation="-0.65" width="58" height="98" name="L1"/>
+                                        <Ellipse x="-20" y="-116" rotation="-0.2" width="58" height="100" name="L2"/>
+                                        <Ellipse x="20" y="-116" rotation="0.2" width="58" height="100" name="L3"/>
+                                        <Ellipse x="58" y="-104" rotation="0.65" width="58" height="98" name="L4"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Band"><Rectangle x="0" y="-96" width="170" height="38" cornerRadiusTL="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F7A30" name="Color"/></Fill></Shape>
+                                    <Shape name="Sole"><Rectangle x="0" y="46" width="216" height="22" cornerRadiusTL="11" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F2519" name="Color"/></Fill></Shape>
+                                    <Shape name="Upper">
+                                        <Rectangle x="0" y="-52" width="150" height="104" cornerRadiusTL="34" name="Shaft"/>
+                                        <Ellipse x="0" y="8" width="212" height="96" name="Foot"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7A4A2C" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="Boot_L_LeafScout" id="0:2071">
+                                    <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Cuff"><Rectangle x="0" y="-104" width="172" height="40" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFA06A40" name="Color"/></Fill></Shape>
+                                    <Shape name="Sole"><Rectangle x="0" y="46" width="216" height="22" cornerRadiusTL="11" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4E2D1C" name="Color"/></Fill></Shape>
+                                    <Shape name="Upper">
+                                        <Rectangle x="0" y="-52" width="150" height="104" cornerRadiusTL="34" name="Shaft"/>
+                                        <Ellipse x="0" y="8" width="212" height="96" name="Foot"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7B4B2D" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Shape name="FootShape_L">
                                 <Ellipse x="-54" y="24" width="56" height="50" name="Toe1"/>
                                 <Ellipse x="0" y="31" width="60" height="52" name="Toe2"/>
@@ -369,6 +1779,66 @@
                             </Shape>
                         </Node>
                         <Node x="140" y="-46" name="Foot_R" id="0:1092">
+                            <!-- COSMETIC boot slot (bootsId), right foot (front + back views) -->
+                            <Node name="Boot_R" id="0:2080">
+                                <Node opacity="0" name="Boot_R_JungleRanger" id="0:2082">
+                                    <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="Laces">
+                                        <Rectangle x="0" y="-76" rotation="0.45" width="60" height="10" cornerRadiusTL="5" name="X1a"/>
+                                        <Rectangle x="0" y="-76" rotation="-0.45" width="60" height="10" cornerRadiusTL="5" name="X1b"/>
+                                        <Rectangle x="0" y="-42" rotation="0.45" width="60" height="10" cornerRadiusTL="5" name="X2a"/>
+                                        <Rectangle x="0" y="-42" rotation="-0.45" width="60" height="10" cornerRadiusTL="5" name="X2b"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FFEAD7AE" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Tongue"><Rectangle x="0" y="-60" width="66" height="96" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6E4027" name="Color"/></Fill></Shape>
+                                    <Shape name="Collar"><Rectangle x="0" y="-104" width="168" height="36" cornerRadiusTL="15" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6E4027" name="Color"/></Fill></Shape>
+                                    <Shape name="Sole"><Rectangle x="0" y="46" width="222" height="24" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F2519" name="Color"/></Fill></Shape>
+                                    <Shape name="ToeCap"><Ellipse x="0" y="22" width="180" height="54" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7A4A2D" name="Color"/></Fill></Shape>
+                                    <Shape name="Upper">
+                                        <Rectangle x="0" y="-52" width="150" height="104" cornerRadiusTL="34" name="Shaft"/>
+                                        <Ellipse x="0" y="8" width="212" height="96" name="Foot"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF8A5433" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="Boot_R_WildGuardian" id="0:2083">
+                                    <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1543"/>
+                                    <Node x="0" y="-104" scaleX="0.55" scaleY="0.55" name="Flower">
+                                        <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                        <Shape name="Petals">
+                                            <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                            <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                            <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                            <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                            <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="LeafCuff">
+                                        <Ellipse x="-58" y="-104" rotation="-0.65" width="58" height="98" name="L1"/>
+                                        <Ellipse x="-20" y="-116" rotation="-0.2" width="58" height="100" name="L2"/>
+                                        <Ellipse x="20" y="-116" rotation="0.2" width="58" height="100" name="L3"/>
+                                        <Ellipse x="58" y="-104" rotation="0.65" width="58" height="98" name="L4"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Band"><Rectangle x="0" y="-96" width="170" height="38" cornerRadiusTL="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F7A30" name="Color"/></Fill></Shape>
+                                    <Shape name="Sole"><Rectangle x="0" y="46" width="216" height="22" cornerRadiusTL="11" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF3F2519" name="Color"/></Fill></Shape>
+                                    <Shape name="Upper">
+                                        <Rectangle x="0" y="-52" width="150" height="104" cornerRadiusTL="34" name="Shaft"/>
+                                        <Ellipse x="0" y="8" width="212" height="96" name="Foot"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7A4A2C" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="Boot_R_LeafScout" id="0:2081">
+                                    <DataBindContext sourcePathIds="0:1500-0:1533" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Cuff"><Rectangle x="0" y="-104" width="172" height="40" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFA06A40" name="Color"/></Fill></Shape>
+                                    <Shape name="Sole"><Rectangle x="0" y="46" width="216" height="22" cornerRadiusTL="11" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4E2D1C" name="Color"/></Fill></Shape>
+                                    <Shape name="Upper">
+                                        <Rectangle x="0" y="-52" width="150" height="104" cornerRadiusTL="34" name="Shaft"/>
+                                        <Ellipse x="0" y="8" width="212" height="96" name="Foot"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7B4B2D" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Shape name="FootShape_R">
                                 <Ellipse x="-54" y="24" width="56" height="50" name="Toe1"/>
                                 <Ellipse x="0" y="31" width="60" height="52" name="Toe2"/>
@@ -381,6 +1851,64 @@
                         <!-- legs: rounded thigh under the hip line, gentle taper through the knee, shin into the ankle.
                              Pivot at the hip; animations scale Y so the ankle reaches its foot. -->
                         <Node x="-135" y="-230" name="Leg_L" id="0:1093">
+                            <!-- COSMETIC pants leg slot (pantsId), left leg (front + back views); follows the leg's scaleY stretch -->
+                            <Node name="PantsLeg_L" id="0:2050">
+                                <Node opacity="0" name="PantsLeg_L_JungleRanger" id="0:2052">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="Flap"><Rectangle x="-52" y="42" width="62" height="20" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E6C33" name="Color"/></Fill></Shape>
+                                    <Shape name="Pocket"><Rectangle x="-52" y="76" width="56" height="70" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill></Shape>
+                                    <Shape name="Cuff"><Rectangle x="0" y="146" width="156" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill></Shape>
+                                    <Shape name="Leg">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-92" y="-30"/>
+                                            <StraightVertex x="92" y="-30"/>
+                                            <StraightVertex x="94" y="40" radius="60"/>
+                                            <StraightVertex x="76" y="110" radius="40"/>
+                                            <StraightVertex x="74" y="156" radius="10"/>
+                                            <StraightVertex x="-74" y="156" radius="10"/>
+                                            <StraightVertex x="-76" y="110" radius="40"/>
+                                            <StraightVertex x="-94" y="40" radius="60"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7F8F47" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="PantsLeg_L_WildGuardian" id="0:2053">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                    <Shape name="KneeLeaf"><Ellipse x="10" y="86" rotation="0.5" width="44" height="88" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill></Shape>
+                                    <Shape name="Cuff"><Rectangle x="0" y="146" width="156" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF34502A" name="Color"/></Fill></Shape>
+                                    <Shape name="Leg">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-92" y="-30"/>
+                                            <StraightVertex x="92" y="-30"/>
+                                            <StraightVertex x="94" y="40" radius="60"/>
+                                            <StraightVertex x="76" y="110" radius="40"/>
+                                            <StraightVertex x="74" y="156" radius="10"/>
+                                            <StraightVertex x="-74" y="156" radius="10"/>
+                                            <StraightVertex x="-76" y="110" radius="40"/>
+                                            <StraightVertex x="-94" y="40" radius="60"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF3E5A2C" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="PantsLeg_L_LeafScout" id="0:2051">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Patch"><Ellipse x="-36" y="74" rotation="0.6" width="42" height="84" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill></Shape>
+                                    <Shape name="Cuff"><Rectangle x="0" y="146" width="156" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCDB07A" name="Color"/></Fill></Shape>
+                                    <Shape name="Leg">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-92" y="-30"/>
+                                            <StraightVertex x="92" y="-30"/>
+                                            <StraightVertex x="94" y="40" radius="60"/>
+                                            <StraightVertex x="76" y="110" radius="40"/>
+                                            <StraightVertex x="74" y="156" radius="10"/>
+                                            <StraightVertex x="-74" y="156" radius="10"/>
+                                            <StraightVertex x="-76" y="110" radius="40"/>
+                                            <StraightVertex x="-94" y="40" radius="60"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE6CFA0" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Shape name="LegShape_L">
                                 <PointsPath isClosed="true" name="Path">
                                     <StraightVertex x="-82" y="-24"/>
@@ -398,6 +1926,64 @@
                             </Shape>
                         </Node>
                         <Node x="135" y="-230" name="Leg_R" id="0:1094">
+                            <!-- COSMETIC pants leg slot (pantsId), right leg (front + back views) -->
+                            <Node name="PantsLeg_R" id="0:2060">
+                                <Node opacity="0" name="PantsLeg_R_JungleRanger" id="0:2062">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1542"/>
+                                    <Shape name="Flap"><Rectangle x="52" y="42" width="62" height="20" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E6C33" name="Color"/></Fill></Shape>
+                                    <Shape name="Pocket"><Rectangle x="52" y="76" width="56" height="70" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill></Shape>
+                                    <Shape name="Cuff"><Rectangle x="0" y="146" width="156" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A7A3A" name="Color"/></Fill></Shape>
+                                    <Shape name="Leg">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-92" y="-30"/>
+                                            <StraightVertex x="92" y="-30"/>
+                                            <StraightVertex x="94" y="40" radius="60"/>
+                                            <StraightVertex x="76" y="110" radius="40"/>
+                                            <StraightVertex x="74" y="156" radius="10"/>
+                                            <StraightVertex x="-74" y="156" radius="10"/>
+                                            <StraightVertex x="-76" y="110" radius="40"/>
+                                            <StraightVertex x="-94" y="40" radius="60"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF7F8F47" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="PantsLeg_R_WildGuardian" id="0:2063">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1543"/>
+                                    <Shape name="KneeLeaf"><Ellipse x="-10" y="86" rotation="-0.5" width="44" height="88" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill></Shape>
+                                    <Shape name="Cuff"><Rectangle x="0" y="146" width="156" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF34502A" name="Color"/></Fill></Shape>
+                                    <Shape name="Leg">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-92" y="-30"/>
+                                            <StraightVertex x="92" y="-30"/>
+                                            <StraightVertex x="94" y="40" radius="60"/>
+                                            <StraightVertex x="76" y="110" radius="40"/>
+                                            <StraightVertex x="74" y="156" radius="10"/>
+                                            <StraightVertex x="-74" y="156" radius="10"/>
+                                            <StraightVertex x="-76" y="110" radius="40"/>
+                                            <StraightVertex x="-94" y="40" radius="60"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF3E5A2C" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="PantsLeg_R_LeafScout" id="0:2061">
+                                    <DataBindContext sourcePathIds="0:1500-0:1532" propertyKey="18" converterId="0:1541"/>
+                                    <Shape name="Patch"><Ellipse x="36" y="74" rotation="-0.6" width="42" height="84" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF86B24E" name="Color"/></Fill></Shape>
+                                    <Shape name="Cuff"><Rectangle x="0" y="146" width="156" height="30" cornerRadiusTL="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCDB07A" name="Color"/></Fill></Shape>
+                                    <Shape name="Leg">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-92" y="-30"/>
+                                            <StraightVertex x="92" y="-30"/>
+                                            <StraightVertex x="94" y="40" radius="60"/>
+                                            <StraightVertex x="76" y="110" radius="40"/>
+                                            <StraightVertex x="74" y="156" radius="10"/>
+                                            <StraightVertex x="-74" y="156" radius="10"/>
+                                            <StraightVertex x="-76" y="110" radius="40"/>
+                                            <StraightVertex x="-94" y="40" radius="60"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE6CFA0" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Shape name="LegShape_R">
                                 <PointsPath isClosed="true" name="Path">
                                     <StraightVertex x="-82" y="-24"/>
@@ -3474,6 +5060,47 @@
         </LinearAnimation>
     </Artboard>
 
+    <!-- CosmeticPreview: test harness for the cosmetic slots. Four placements of the ONE FulgensExplorer rig
+         (front idle, back walk, side walk right, side walk left = Explore_Walk + Explore_CarrySide's mirror),
+         all bound through dataBindPathIds to the same Explorer instance (CosmeticPreview.explorer), so one
+         hatId / clothesId / pantsId / bootsId change re-dresses every view at once without restarting any
+         animation. Headless:  artboard CosmeticPreview,  data explorer/hatId=2 ...  Not shipped to Flutter use. -->
+    <Artboard x="2500" y="900" defaultStateMachineId="0:3002" styleId="0:3001" viewModelId="0:3500" width="2048" height="700" name="CosmeticPreview" id="0:3000">
+        <LayoutComponentStyle name="Artboard Style" id="0:3001"/>
+        <Fill name="Background"><SolidColor colorValue="FFF4EEDC" name="Color"/></Fill>
+        <NestedArtboard artboardId="0:1000" x="0" y="20" dataBindPathIds="0:3500-0:3501" name="Front" id="0:3010">
+            <NestedSimpleAnimation animationId="0:1200" isPlaying="true" name="Explore_Idle"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="0:1000" x="512" y="20" dataBindPathIds="0:3500-0:3501" name="Back" id="0:3011">
+            <NestedSimpleAnimation animationId="0:1203" isPlaying="true" name="Walk_Away"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="0:1000" x="1024" y="20" dataBindPathIds="0:3500-0:3501" name="SideRight" id="0:3012">
+            <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="0:1000" x="1536" y="20" dataBindPathIds="0:3500-0:3501" name="SideLeft" id="0:3013">
+            <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+            <NestedSimpleAnimation animationId="0:1222" isPlaying="true" name="Explore_CarrySide"/>
+        </NestedArtboard>
+        <Shape x="1024" y="660" name="Ground">
+            <Rectangle width="2048" height="80" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FFD9CBA3" name="Color"/></Fill>
+        </Shape>
+        <StateMachine name="Preview" id="0:3002">
+            <StateMachineLayer name="Layer" id="0:3003">
+                <EntryState><StateTransition stateToId="0:3005"/></EntryState>
+                <AnimationState x="200" animationId="0:3004" id="0:3005"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="60" name="Hold" id="0:3004"/>
+    </Artboard>
+
+    <ViewModel defaultInstanceId="0:3502" name="CosmeticPreview" id="0:3500">
+        <ViewModelPropertyViewModel viewModelReferenceId="0:1500" name="explorer" id="0:3501"/>
+        <ViewModelInstance exports="true" name="Default" id="0:3502">
+            <ViewModelInstanceViewModel propertyValue="0:3510" viewModelPropertyId="0:3501"/>
+        </ViewModelInstance>
+    </ViewModel>
+
     <ComponentAsset artboardId="0:1000" name="FulgensExplorer"/>
     <ImageAsset file="assets/parts/head.png" name="head" id="0:1100"/>
     <ImageAsset file="assets/parts/head_back.png" name="head_back" id="0:1101"/>
@@ -3514,6 +5141,12 @@
         <ViewModelPropertyTrigger name="hop" id="0:1519"/>
         <ViewModelPropertyTrigger name="rewardFound" id="0:1520"/>
         <ViewModelPropertyBoolean name="happyWalk" id="0:1521"/>
+        <!-- Cosmetic slots (appearance only; ownership / stats / costs live in Flutter).
+             0 = none, 1 = Leaf Scout, 2 = Jungle Ranger, 3 = Wild Guardian, 4+ reserved for future biome sets. -->
+        <ViewModelPropertyNumber name="hatId" id="0:1530"/>
+        <ViewModelPropertyNumber name="clothesId" id="0:1531"/>
+        <ViewModelPropertyNumber name="pantsId" id="0:1532"/>
+        <ViewModelPropertyNumber name="bootsId" id="0:1533"/>
         <ViewModelInstance exports="true" name="Default" id="0:1502">
             <ViewModelInstanceTrigger viewModelPropertyId="0:1510"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:1511"/>
@@ -3527,6 +5160,141 @@
             <ViewModelInstanceTrigger viewModelPropertyId="0:1519"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:1520"/>
             <ViewModelInstanceBoolean viewModelPropertyId="0:1521"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:1530"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:1531"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:1532"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:1533"/>
+        </ViewModelInstance>
+        <!-- used only by the CosmeticPreview harness -->
+        <ViewModelInstance exports="true" name="Preview" id="0:3510">
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1510"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1511"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1512"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1513"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1514"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1515"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1516"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1517"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1518"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1519"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1520"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1521"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1530"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1531"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1532"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1533"/>
+        </ViewModelInstance>
+        <!-- full-set presets (all four slots = 1 / 2 / 3), used by the cosmetic_lab preview project; the app
+             normally sets the four numbers itself on the Default instance -->
+        <ViewModelInstance exports="true" name="LeafScout" id="0:3511">
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1510"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1511"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1512"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1513"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1514"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1515"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1516"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1517"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1518"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1519"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1520"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1521"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1530"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1531"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1532"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:1533"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="JungleRanger" id="0:3512">
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1510"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1511"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1512"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1513"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1514"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1515"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1516"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1517"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1518"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1519"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1520"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1521"/>
+            <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="0:1530"/>
+            <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="0:1531"/>
+            <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="0:1532"/>
+            <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="0:1533"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="WildGuardian" id="0:3513">
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1510"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1511"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1512"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1513"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1514"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1515"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1516"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1517"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1518"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1519"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:1520"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:1521"/>
+            <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="0:1530"/>
+            <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="0:1531"/>
+            <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="0:1532"/>
+            <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="0:1533"/>
         </ViewModelInstance>
     </ViewModel>
+
+    <!-- Cosmetic visibility converters: slot id -> opacity. "Is k" = max(0, 1 - max(id - k, k - id)),
+         i.e. 1 when the slot id equals k and 0 for every other integer. One converter per set id, shared by
+         every front / back / side component of every slot, so a slot property drives all three views at once.
+         Adding set 4: copy one of these with k = 4 and bind that set's groups to it. -->
+    <DataConverterFormula name="Is 1 (Leaf Scout)" id="0:1541">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Is 2 (Jungle Ranger)" id="0:1542">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Is 3 (Wild Guardian)" id="0:1543">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="3"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="3"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
 </Rive>

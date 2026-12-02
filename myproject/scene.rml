@@ -154,6 +154,120 @@
                                 <Shape x="200" y="-196" name="CheekR"><Ellipse width="96" height="54" name="Path"/><Fill name="Fill"><SolidColor colorValue="8CF08A8A" name="C"/></Fill></Shape>
                             </Node>
 
+                            <!-- COSMETIC hat slot (hatId; same ids and artwork as FulgensExplorer's F_Hat, since this head
+                                 uses the identical head art and transform). Above the head art and ears, below the face,
+                                 so the draw-ruled paws (scratch head, celebrate) still pass in front of it. -->
+                            <Node name="Hat" id="0:950">
+                                <Node opacity="0" name="Hat_LeafScout" id="0:951">
+                                    <DataBindContext sourcePathIds="0:300-0:930" propertyKey="18" converterId="0:941"/>
+                                    <Shape x="0" y="-712" name="Sprout">
+                                        <Ellipse x="-44" y="-38" rotation="-0.55" width="104" height="50" name="LeafL"/>
+                                        <Ellipse x="42" y="-50" rotation="0.65" width="110" height="52" name="LeafR"/>
+                                        <Rectangle x="0" y="-14" width="18" height="52" cornerRadiusTL="9" name="Stem"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF9BC75A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Visor"><Ellipse x="0" y="-440" width="470" height="54" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4E7A2E" name="Color"/></Fill></Shape>
+                                    <Shape name="Band"><Rectangle x="0" y="-458" width="556" height="50" cornerRadiusTL="25" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill></Shape>
+                                    <Shape name="Seams"><Rectangle x="0" y="-575" width="14" height="250" cornerRadiusTL="7" name="Center"/><Fill name="Fill"><SolidColor colorValue="FF5B8834" name="Color"/></Fill></Shape>
+                                    <Shape name="LeafPanels">
+                                        <Ellipse x="-110" y="-575" rotation="0.5" width="84" height="176" name="L"/>
+                                        <Ellipse x="110" y="-575" rotation="-0.5" width="84" height="176" name="R"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF82AD48" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Dome">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-284" y="-450"/>
+                                            <CubicMirroredVertex x="-250" y="-610" rotation="-1.15" distance="70"/>
+                                            <CubicMirroredVertex x="0" y="-712" rotation="0" distance="170"/>
+                                            <CubicMirroredVertex x="250" y="-610" rotation="1.15" distance="70"/>
+                                            <StraightVertex x="284" y="-450"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FF6E9A3B" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                                <Node opacity="0" name="Hat_JungleRanger" id="0:952">
+                                    <DataBindContext sourcePathIds="0:300-0:930" propertyKey="18" converterId="0:942"/>
+                                    <Shape name="BadgeLeaf"><Ellipse x="0" y="-500" width="24" height="42" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7FA046" name="Color"/></Fill></Shape>
+                                    <Shape name="Badge"><Ellipse x="0" y="-500" width="70" height="70" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCFAA6A" name="Color"/></Fill></Shape>
+                                    <Shape name="Band"><Rectangle x="0" y="-500" width="468" height="54" cornerRadiusTL="10" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6B4128" name="Color"/></Fill></Shape>
+                                    <Shape name="Button"><Ellipse x="0" y="-698" width="54" height="24" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFCFAA6A" name="Color"/></Fill></Shape>
+                                    <Shape name="Shine"><Ellipse x="-96" y="-606" rotation="0.45" width="56" height="118" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFEDD4A0" name="Color"/></Fill></Shape>
+                                    <Shape name="Crown">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-234" y="-470"/>
+                                            <CubicMirroredVertex x="-206" y="-612" rotation="-1.25" distance="60"/>
+                                            <CubicMirroredVertex x="0" y="-700" rotation="0" distance="140"/>
+                                            <CubicMirroredVertex x="206" y="-612" rotation="1.25" distance="60"/>
+                                            <StraightVertex x="234" y="-470"/>
+                                        </PointsPath>
+                                        <Fill name="Fill"><SolidColor colorValue="FFE2C287" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="BrimTop"><Ellipse x="0" y="-470" width="740" height="70" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE2C287" name="Color"/></Fill></Shape>
+                                    <Shape name="BrimUnder"><Ellipse x="0" y="-456" width="764" height="88" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFC69E5E" name="Color"/></Fill></Shape>
+                                </Node>
+                                <Node opacity="0" name="Hat_WildGuardian" id="0:953">
+                                    <DataBindContext sourcePathIds="0:300-0:930" propertyKey="18" converterId="0:943"/>
+                                    <Node x="-160" y="-486" scaleX="0.9" scaleY="0.9" name="FlowerL">
+                                        <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                        <Shape name="Petals">
+                                            <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                            <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                            <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                            <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                            <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Node x="0" y="-500" scaleX="1.2" scaleY="1.2" name="FlowerC">
+                                        <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                        <Shape name="Petals">
+                                            <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                            <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                            <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                            <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                            <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Node x="160" y="-486" scaleX="0.9" scaleY="0.9" name="FlowerR">
+                                        <Shape name="Centre"><Ellipse width="26" height="26" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE6B84A" name="Color"/></Fill></Shape>
+                                        <Shape name="Petals">
+                                            <Ellipse x="0" y="-24" width="30" height="40" name="P1"/>
+                                            <Ellipse x="22.8" y="-7.4" rotation="1.2566" width="30" height="40" name="P2"/>
+                                            <Ellipse x="14.1" y="19.4" rotation="2.5133" width="30" height="40" name="P3"/>
+                                            <Ellipse x="-14.1" y="19.4" rotation="3.7699" width="30" height="40" name="P4"/>
+                                            <Ellipse x="-22.8" y="-7.4" rotation="5.0265" width="30" height="40" name="P5"/>
+                                            <Fill name="Fill"><SolidColor colorValue="FFF7EED2" name="Color"/></Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Shape name="BandLeaves">
+                                        <Ellipse x="-262" y="-462" rotation="-1.3" width="56" height="112" name="L1"/>
+                                        <Ellipse x="-80" y="-458" rotation="-1.45" width="50" height="100" name="L2"/>
+                                        <Ellipse x="80" y="-458" rotation="1.45" width="50" height="100" name="L3"/>
+                                        <Ellipse x="262" y="-462" rotation="1.3" width="56" height="112" name="L4"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF86BA52" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="Band"><Rectangle x="0" y="-468" width="570" height="54" cornerRadiusTL="27" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF4A6E2C" name="Color"/></Fill></Shape>
+                                    <Shape name="FrontLeaves">
+                                        <Ellipse x="-196" y="-512" rotation="-0.75" width="78" height="156" name="L1"/>
+                                        <Ellipse x="-98" y="-540" rotation="-0.35" width="78" height="156" name="L2"/>
+                                        <Ellipse x="0" y="-552" width="78" height="160" name="L3"/>
+                                        <Ellipse x="98" y="-540" rotation="0.35" width="78" height="156" name="L4"/>
+                                        <Ellipse x="196" y="-512" rotation="0.75" width="78" height="156" name="L5"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF5E9A3A" name="Color"/></Fill>
+                                    </Shape>
+                                    <Shape name="BackLeaves">
+                                        <Ellipse x="-240" y="-528" rotation="-0.95" width="84" height="176" name="L1"/>
+                                        <Ellipse x="-146" y="-574" rotation="-0.55" width="84" height="176" name="L2"/>
+                                        <Ellipse x="-50" y="-598" rotation="-0.18" width="84" height="180" name="L3"/>
+                                        <Ellipse x="50" y="-598" rotation="0.18" width="84" height="180" name="L4"/>
+                                        <Ellipse x="146" y="-574" rotation="0.55" width="84" height="176" name="L5"/>
+                                        <Ellipse x="240" y="-528" rotation="0.95" width="84" height="176" name="L6"/>
+                                        <Ellipse x="10" y="-596" width="340" height="236" name="Mound"/>
+                                        <Fill name="Fill"><SolidColor colorValue="FF3F7A30" name="Color"/></Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Image assetId="0:401" x="0" y="-342" scaleX="1.61" scaleY="1.61" name="HeadImage"/>
 
                             <!-- Ears: pivot at the base, behind the head -->
@@ -6832,6 +6946,14 @@
         <ViewModelPropertyTrigger name="idleEarTwitch" id="0:333"/>
         <ViewModelPropertyTrigger name="idleShiftPosture" id="0:334"/>
         <ViewModelPropertyTrigger name="idleSmile" id="0:335"/>
+        <!-- Cosmetic slots, same names and ids-meaning as FulgensExplorer's Explorer view model:
+             0 = none, 1 = Leaf Scout, 2 = Jungle Ranger, 3 = Wild Guardian, 4+ reserved.
+             The sitting rig draws hats only; clothesId / pantsId / bootsId are accepted here so Flutter can push
+             one appearance to both rigs, but the sitting pose has no garment artwork yet. -->
+        <ViewModelPropertyNumber name="hatId" id="0:930"/>
+        <ViewModelPropertyNumber name="clothesId" id="0:931"/>
+        <ViewModelPropertyNumber name="pantsId" id="0:932"/>
+        <ViewModelPropertyNumber name="bootsId" id="0:933"/>
         <ViewModelInstance exports="true" name="Default" id="0:302">
             <ViewModelInstanceTrigger viewModelPropertyId="0:301"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:303"/>
@@ -6866,6 +6988,63 @@
             <ViewModelInstanceTrigger viewModelPropertyId="0:333"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:334"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:335"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:930"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:931"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:932"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:933"/>
         </ViewModelInstance>
     </ViewModel>
+
+    <!-- Cosmetic visibility converters (same formula as the explorer rig): "Is k" = max(0, 1 - max(id - k, k - id)) -->
+    <DataConverterFormula name="Is 1 (Leaf Scout)" id="0:941">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Is 2 (Jungle Ranger)" id="0:942">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Is 3 (Wild Guardian)" id="0:943">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="3"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="3"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
 </Rive>

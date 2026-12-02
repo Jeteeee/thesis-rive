@@ -1,0 +1,695 @@
+<Rive version="1" kind="fragment">
+    <!--
+        CosmeticLab: interactive preview of the jungle cosmetic slots on the production FulgensExplorer rig.
+        Preview only, never shipped: explorer.rml next to this file is a copy made by ./sync.sh.
+
+        Top left : the three full sets side by side (Explorer instances LeafScout / JungleRanger / WildGuardian).
+        Top right: click controls. Mode Idle / Walk, a row that dresses every slot at once, and one row per slot
+                   (hat, clothes, pants, boots) writing 0 none / 1 Leaf Scout / 2 Jungle Ranger / 3 Wild Guardian.
+        Bottom   : the custom outfit (Explorer instance Preview) in four views: front, back, side right and the
+                   left-facing side (Explore_CarrySide, which mirrors the side rig).
+        Mode Idle: front plays Explore_Idle; back and side hold the first frame of their walk.
+        Mode Walk: front plays Walk_Return, back Walk_Away, side Explore_Walk.
+        Every view is a NestedArtboard of the one rig (0:1000), so this tests the real rig, not a copy.
+    -->
+    <Artboard x="5000" y="0" defaultStateMachineId="0:8002" styleId="0:8001" viewModelId="0:8900" width="1440" height="900" name="CosmeticLab" id="0:8000">
+        <LayoutComponentStyle name="Artboard Style" id="0:8001"/>
+        <Fill name="Background"><SolidColor colorValue="FFF4EEDC" name="Color"/></Fill>
+
+        <!-- ===================== texts (drawn above the cards) ===================== -->
+        <Text x="40" y="34" sizingValue="autoWidth" originY="0.5" name="Title" id="0:8100">
+            <TextStylePaint fontSize="24" fontAssetId="0:8990" name="Style" id="0:8101"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8101" text="Fulgens cosmetic lab: jungle sets" name="Run"/>
+        </Text>
+        <Text x="66" y="452" sizingValue="autoWidth" originY="0.5" name="CustomHeader" id="0:8106">
+            <TextStylePaint fontSize="18" fontAssetId="0:8990" name="Style" id="0:8107"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8107" text="Custom outfit (set each slot with the controls above)" name="Run"/>
+        </Text>
+        <Text x="155" y="378" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelLeaf" id="0:8108">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8109"><Fill name="Fill"><SolidColor colorValue="FF4E7A2A" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8109" text="1  Leaf Scout" name="Run"/>
+        </Text>
+        <Text x="395" y="378" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelRanger" id="0:8110">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8111"><Fill name="Fill"><SolidColor colorValue="FF8A6330" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8111" text="2  Jungle Ranger" name="Run"/>
+        </Text>
+        <Text x="635" y="378" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelGuardian" id="0:8112">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8113"><Fill name="Fill"><SolidColor colorValue="FF2E6B34" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8113" text="3  Wild Guardian" name="Run"/>
+        </Text>
+        <Text x="209" y="866" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelFront" id="0:8114">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8115"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8115" text="Front" name="Run"/>
+        </Text>
+        <Text x="549" y="866" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelBack" id="0:8116">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8117"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8117" text="Back" name="Run"/>
+        </Text>
+        <Text x="889" y="866" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelSideRight" id="0:8118">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8119"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8119" text="Side, facing right" name="Run"/>
+        </Text>
+        <Text x="1229" y="866" sizingValue="autoWidth" originX="0.5" originY="0.5" name="LabelSideLeft" id="0:8120">
+            <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8121"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+            <TextValueRun styleId="0:8121" text="Side, facing left (carrying)" name="Run"/>
+        </Text>
+
+        <!-- ===================== controls ===================== -->
+        <Node name="Controls">
+            <Text x="820" y="88" sizingValue="autoWidth" originY="0.5" name="ControlsHeader" id="0:8104">
+                <TextStylePaint fontSize="18" fontAssetId="0:8990" name="Style" id="0:8105"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8105" text="Controls" name="Run"/>
+            </Text>
+            <Text x="820" y="130" sizingValue="autoWidth" originY="0.5" name="RowMode" id="0:8122">
+                <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8123"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8123" text="Animation" name="Run"/>
+            </Text>
+            <Text x="820" y="180" sizingValue="autoWidth" originY="0.5" name="RowAll" id="0:8124">
+                <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8125"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8125" text="All slots" name="Run"/>
+            </Text>
+            <Text x="820" y="236" sizingValue="autoWidth" originY="0.5" name="RowHat" id="0:8126">
+                <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8127"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8127" text="Hat" name="Run"/>
+            </Text>
+            <Text x="820" y="284" sizingValue="autoWidth" originY="0.5" name="RowClothes" id="0:8128">
+                <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8129"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8129" text="Clothes" name="Run"/>
+            </Text>
+            <Text x="820" y="332" sizingValue="autoWidth" originY="0.5" name="RowPants" id="0:8130">
+                <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8131"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8131" text="Pants" name="Run"/>
+            </Text>
+            <Text x="820" y="380" sizingValue="autoWidth" originY="0.5" name="RowBoots" id="0:8132">
+                <TextStylePaint fontSize="15" fontAssetId="0:8990" name="Style" id="0:8133"><Fill name="Fill"><SolidColor colorValue="FF5A4E3E" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8133" text="Boots" name="Run"/>
+            </Text>
+            <Text x="820" y="416" sizingValue="autoWidth" originY="0.5" name="Hint" id="0:8134">
+                <TextStylePaint fontSize="12" fontAssetId="0:8990" name="Style" id="0:8135"><Fill name="Fill"><SolidColor colorValue="FF8C806C" name="Color"/></Fill></TextStylePaint>
+                <TextValueRun styleId="0:8135" text="Idle: front breathes, back and side hold their first walk frame.  Walk: every view walks." name="Run"/>
+            </Text>
+
+            <!-- Mode row: CosmeticLab.mode 0 = idle, 1 = walk -->
+            <Node x="995" y="130" name="Mode_Idle">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8140">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8141"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8141" text="Idle" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF6A8CAF" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFD6E3F0" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF6A8CAF" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8300">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1113" y="130" name="Mode_Walk">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8142">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8143"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8143" text="Walk" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE08A3C" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:1541"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFF8DCC2" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FFE08A3C" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8301">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- All-slots row: writes the same id to all four slots of the custom outfit (no selected state) -->
+            <Node x="995" y="180" name="All_0">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8144">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8145"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8145" text="None" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB0B0B0" name="Color"/></Fill></Shape>
+                <Shape name="Base" id="0:8302">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1113" y="180" name="All_1">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8146">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8147"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8147" text="Leaf Scout" name="Run"/>
+                </Text>
+                <Shape x="-44" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7CB342" name="Color"/></Fill></Shape>
+                <Shape name="Base" id="0:8303">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1231" y="180" name="All_2">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8148">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8149"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8149" text="Ranger" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB8894A" name="Color"/></Fill></Shape>
+                <Shape name="Base" id="0:8304">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1349" y="180" name="All_3">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8150">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8151"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8151" text="Guardian" name="Run"/>
+                </Text>
+                <Shape x="-42" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF2E6B34" name="Color"/></Fill></Shape>
+                <Shape name="Base" id="0:8305">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- Hat row (custom.hatId 0:1530) -->
+            <Node x="995" y="236" name="Hat_0">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8152">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8153"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8153" text="None" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB0B0B0" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="18" converterId="0:8950"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFE6E6E6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF8E8E8E" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8306">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1113" y="236" name="Hat_1">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8154">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8155"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8155" text="Leaf Scout" name="Run"/>
+                </Text>
+                <Shape x="-44" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7CB342" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="18" converterId="0:1541"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFDDEFC6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF7CB342" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8307">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1231" y="236" name="Hat_2">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8156">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8157"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8157" text="Ranger" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB8894A" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="18" converterId="0:1542"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFF1E0C0" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FFB8894A" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8308">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1349" y="236" name="Hat_3">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8158">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8159"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8159" text="Guardian" name="Run"/>
+                </Text>
+                <Shape x="-42" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF2E6B34" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="18" converterId="0:1543"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFC9E2C6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF2E6B34" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8309">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- Clothes row (custom.clothesId 0:1531) -->
+            <Node x="995" y="284" name="Clothes_0">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8160">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8161"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8161" text="None" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB0B0B0" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="18" converterId="0:8950"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFE6E6E6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF8E8E8E" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8310">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1113" y="284" name="Clothes_1">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8162">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8163"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8163" text="Leaf Scout" name="Run"/>
+                </Text>
+                <Shape x="-44" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7CB342" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="18" converterId="0:1541"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFDDEFC6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF7CB342" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8311">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1231" y="284" name="Clothes_2">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8164">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8165"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8165" text="Ranger" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB8894A" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="18" converterId="0:1542"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFF1E0C0" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FFB8894A" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8312">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1349" y="284" name="Clothes_3">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8166">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8167"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8167" text="Guardian" name="Run"/>
+                </Text>
+                <Shape x="-42" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF2E6B34" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="18" converterId="0:1543"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFC9E2C6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF2E6B34" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8313">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- Pants row (custom.pantsId 0:1532) -->
+            <Node x="995" y="332" name="Pants_0">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8168">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8169"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8169" text="None" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB0B0B0" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="18" converterId="0:8950"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFE6E6E6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF8E8E8E" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8314">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1113" y="332" name="Pants_1">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8170">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8171"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8171" text="Leaf Scout" name="Run"/>
+                </Text>
+                <Shape x="-44" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7CB342" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="18" converterId="0:1541"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFDDEFC6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF7CB342" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8315">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1231" y="332" name="Pants_2">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8172">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8173"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8173" text="Ranger" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB8894A" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="18" converterId="0:1542"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFF1E0C0" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FFB8894A" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8316">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1349" y="332" name="Pants_3">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8174">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8175"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8175" text="Guardian" name="Run"/>
+                </Text>
+                <Shape x="-42" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF2E6B34" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="18" converterId="0:1543"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFC9E2C6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF2E6B34" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8317">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- Boots row (custom.bootsId 0:1533) -->
+            <Node x="995" y="380" name="Boots_0">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8176">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8177"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8177" text="None" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB0B0B0" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="18" converterId="0:8950"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFE6E6E6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF8E8E8E" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8318">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1113" y="380" name="Boots_1">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8178">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8179"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8179" text="Leaf Scout" name="Run"/>
+                </Text>
+                <Shape x="-44" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF7CB342" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="18" converterId="0:1541"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFDDEFC6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF7CB342" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8319">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1231" y="380" name="Boots_2">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8180">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8181"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8181" text="Ranger" name="Run"/>
+                </Text>
+                <Shape x="-40" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFB8894A" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="18" converterId="0:1542"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFF1E0C0" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FFB8894A" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8320">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+            <Node x="1349" y="380" name="Boots_3">
+                <Text x="8" sizingValue="autoWidth" originX="0.5" originY="0.5" name="Label" id="0:8182">
+                    <TextStylePaint fontSize="14" fontAssetId="0:8990" name="Style" id="0:8183"><Fill name="Fill"><SolidColor colorValue="FF3B3125" name="Color"/></Fill></TextStylePaint>
+                    <TextValueRun styleId="0:8183" text="Guardian" name="Run"/>
+                </Text>
+                <Shape x="-42" name="Swatch"><Ellipse width="14" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF2E6B34" name="Color"/></Fill></Shape>
+                <Shape opacity="0" name="Selected">
+                    <DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="18" converterId="0:1543"/>
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFC9E2C6" name="Color"/></Fill>
+                    <Stroke thickness="2.5" name="Stroke"><SolidColor colorValue="FF2E6B34" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Base" id="0:8321">
+                    <Rectangle width="110" height="40" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFBF0" name="Color"/></Fill>
+                    <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFD8CDB0" name="Color"/></Stroke>
+                </Shape>
+            </Node>
+
+            <Shape x="1110" y="250" name="Panel">
+                <Rectangle width="620" height="380" cornerRadiusTL="18" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill>
+                <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke>
+            </Shape>
+        </Node>
+
+        <!-- ===================== the three full sets (front view) ===================== -->
+        <!-- Each card holds two placements of the rig: idle (shown when mode = 0) and walk (mode = 1). -->
+        <Node name="FullSets">
+            <NestedArtboard artboardId="0:1000" x="40" y="70" scaleX="0.45" scaleY="0.45" dataBindPathIds="0:8900-0:8902" name="Leaf_Idle" id="0:8010">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1200" isPlaying="true" name="Explore_Idle"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="40" y="70" scaleX="0.45" scaleY="0.45" opacity="0" dataBindPathIds="0:8900-0:8902" name="Leaf_Walk" id="0:8011">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1205" isPlaying="true" name="Walk_Return"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="280" y="70" scaleX="0.45" scaleY="0.45" dataBindPathIds="0:8900-0:8903" name="Ranger_Idle" id="0:8012">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1200" isPlaying="true" name="Explore_Idle"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="280" y="70" scaleX="0.45" scaleY="0.45" opacity="0" dataBindPathIds="0:8900-0:8903" name="Ranger_Walk" id="0:8013">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1205" isPlaying="true" name="Walk_Return"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="520" y="70" scaleX="0.45" scaleY="0.45" dataBindPathIds="0:8900-0:8904" name="Guardian_Idle" id="0:8014">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1200" isPlaying="true" name="Explore_Idle"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="520" y="70" scaleX="0.45" scaleY="0.45" opacity="0" dataBindPathIds="0:8900-0:8904" name="Guardian_Walk" id="0:8015">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1205" isPlaying="true" name="Walk_Return"/>
+            </NestedArtboard>
+            <Shape x="155" y="351" name="Ground"><Ellipse width="190" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="395" y="351" name="Ground"><Ellipse width="190" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="635" y="351" name="Ground"><Ellipse width="190" height="14" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="155" y="229" name="Card"><Rectangle width="228" height="330" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+            <Shape x="395" y="229" name="Card"><Rectangle width="228" height="330" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+            <Shape x="635" y="229" name="Card"><Rectangle width="228" height="330" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+        </Node>
+
+        <!-- ===================== custom outfit, four views ===================== -->
+        <Node name="Custom">
+            <NestedArtboard artboardId="0:1000" x="66" y="478" scaleX="0.56" scaleY="0.56" dataBindPathIds="0:8900-0:8901" name="Front_Idle" id="0:8020">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1200" isPlaying="true" name="Explore_Idle"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="66" y="478" scaleX="0.56" scaleY="0.56" opacity="0" dataBindPathIds="0:8900-0:8901" name="Front_Walk" id="0:8021">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1205" isPlaying="true" name="Walk_Return"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="406" y="478" scaleX="0.56" scaleY="0.56" dataBindPathIds="0:8900-0:8901" name="Back_Idle" id="0:8022">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1203" isPlaying="false" name="Walk_Away"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="406" y="478" scaleX="0.56" scaleY="0.56" opacity="0" dataBindPathIds="0:8900-0:8901" name="Back_Walk" id="0:8023">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1203" isPlaying="true" name="Walk_Away"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="746" y="478" scaleX="0.56" scaleY="0.56" dataBindPathIds="0:8900-0:8901" name="SideRight_Idle" id="0:8024">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="false" name="Explore_Walk"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="746" y="478" scaleX="0.56" scaleY="0.56" opacity="0" dataBindPathIds="0:8900-0:8901" name="SideRight_Walk" id="0:8025">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="1086" y="478" scaleX="0.56" scaleY="0.56" dataBindPathIds="0:8900-0:8901" name="SideLeft_Idle" id="0:8026">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18" converterId="0:8950"/>
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="false" name="Explore_Walk"/>
+                <NestedSimpleAnimation animationId="0:1222" isPlaying="false" name="Explore_CarrySide"/>
+            </NestedArtboard>
+            <NestedArtboard artboardId="0:1000" x="1086" y="478" scaleX="0.56" scaleY="0.56" opacity="0" dataBindPathIds="0:8900-0:8901" name="SideLeft_Walk" id="0:8027">
+                <DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="18"/>
+                <NestedSimpleAnimation animationId="0:1220" isPlaying="true" name="Explore_Walk"/>
+                <NestedSimpleAnimation animationId="0:1222" isPlaying="true" name="Explore_CarrySide"/>
+            </NestedArtboard>
+            <Shape x="209" y="826" name="Ground"><Ellipse width="230" height="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="549" y="826" name="Ground"><Ellipse width="230" height="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="889" y="826" name="Ground"><Ellipse width="230" height="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="1229" y="826" name="Ground"><Ellipse width="230" height="16" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE4D9BC" name="Color"/></Fill></Shape>
+            <Shape x="209" y="680" name="Card"><Rectangle width="310" height="410" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+            <Shape x="549" y="680" name="Card"><Rectangle width="310" height="410" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+            <Shape x="889" y="680" name="Card"><Rectangle width="310" height="410" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+            <Shape x="1229" y="680" name="Card"><Rectangle width="310" height="410" cornerRadiusTL="18" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFAF5E6" name="Color"/></Fill><Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFE2D7BA" name="Color"/></Stroke></Shape>
+        </Node>
+
+        <!-- ===================== state machine: click listeners write the view model ===================== -->
+        <StateMachine name="Lab" id="0:8002">
+            <StateMachineLayer name="Layer" id="0:8003">
+                <EntryState><StateTransition stateToId="0:8005"/></EntryState>
+                <AnimationState x="200" animationId="0:8004" id="0:8005"/>
+            </StateMachineLayer>
+
+            <StateMachineListenerSingle targetId="0:8300" listenerTypeValue="click" name="Mode Idle">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8301" listenerTypeValue="click" name="Mode Walk">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8905" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:8302" listenerTypeValue="click" name="All 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8303" listenerTypeValue="click" name="All 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8304" listenerTypeValue="click" name="All 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8305" listenerTypeValue="click" name="All 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:8306" listenerTypeValue="click" name="Hat 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8307" listenerTypeValue="click" name="Hat 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8308" listenerTypeValue="click" name="Hat 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8309" listenerTypeValue="click" name="Hat 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1530" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:8310" listenerTypeValue="click" name="Clothes 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8311" listenerTypeValue="click" name="Clothes 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8312" listenerTypeValue="click" name="Clothes 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8313" listenerTypeValue="click" name="Clothes 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1531" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:8314" listenerTypeValue="click" name="Pants 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8315" listenerTypeValue="click" name="Pants 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8316" listenerTypeValue="click" name="Pants 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8317" listenerTypeValue="click" name="Pants 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1532" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <StateMachineListenerSingle targetId="0:8318" listenerTypeValue="click" name="Boots 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8319" listenerTypeValue="click" name="Boots 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8320" listenerTypeValue="click" name="Boots 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:8321" listenerTypeValue="click" name="Boots 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="0:8900-0:8901-0:1533" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="60" name="Hold" id="0:8004"/>
+    </Artboard>
+
+    <!-- Lab state: four Explorer instances (custom outfit + the three full-set presets) and the animation mode. -->
+    <ViewModel defaultInstanceId="0:8910" name="CosmeticLab" id="0:8900">
+        <ViewModelPropertyViewModel viewModelReferenceId="0:1500" name="custom" id="0:8901"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:1500" name="leaf" id="0:8902"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:1500" name="ranger" id="0:8903"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:1500" name="guardian" id="0:8904"/>
+        <!-- 0 = idle, 1 = walk -->
+        <ViewModelPropertyNumber name="mode" id="0:8905"/>
+        <ViewModelInstance exports="true" name="Default" id="0:8910">
+            <ViewModelInstanceViewModel propertyValue="0:3510" viewModelPropertyId="0:8901"/>
+            <ViewModelInstanceViewModel propertyValue="0:3511" viewModelPropertyId="0:8902"/>
+            <ViewModelInstanceViewModel propertyValue="0:3512" viewModelPropertyId="0:8903"/>
+            <ViewModelInstanceViewModel propertyValue="0:3513" viewModelPropertyId="0:8904"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:8905"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- "Is 0" = max(0, 1 - max(v, -v)): 1 for 0, else 0 (for integer v). "Is 1..3" come from explorer.rml. -->
+    <DataConverterFormula name="Is 0 (None)" id="0:8950">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+
+    <FontAsset file="assets/fonts/Inter-SemiBold.ttf" name="Inter SemiBold" id="0:8990"/>
+</Rive>
